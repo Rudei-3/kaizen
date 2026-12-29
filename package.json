@@ -1,0 +1,21 @@
+{
+  "name": "kaizen-ambassador-portal",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node dev/server.js",
+    "test": "node --test --test-force-exit \"dev/tests/*.test.js\"",
+    "demo": "node dev/build-demo.js",
+    "start": "node server/index.js",
+    "setup-db": "node server/setup-db.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  },
+  "dependencies": {
+    "postgres": "3.4.7"
+  }
+}

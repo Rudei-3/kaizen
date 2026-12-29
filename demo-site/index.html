@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaizen ambassadors demo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b3f73">
+<link rel="preload" href="/a/mincho.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/a/zen4.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mincho;font-weight:800;src:url(/a/mincho.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:400;src:url(/a/zen4.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:700;src:url(/a/zen7.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--main:#1b3f73;--deep:#1b3f73;--night:#0d1733;--ink:#2a1c14;--mute:#6b5648;--line:#e6d6b4;--wash:#fff1d2;--cream:#fff3da;--sun:#ffc263;--red:#c8371f;--focus:#2b7b9e;--ok:#17653a;--d:Mincho,Georgia,serif;--b:Zen,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:#fffaec;color:var(--ink);font:400 17px/1.55 var(--b);overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.06}h2{font-size:28px}h3{font-size:20px}
+p{margin:0;max-width:66ch}a{color:var(--deep)}
+.in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.band{padding-block:clamp(32px,5vw,60px)}.main{background:#14305c;color:var(--cream);overflow-x:clip}.wash{background:var(--wash)}.dark{background:var(--night);color:var(--cream)}
+.sky{background:linear-gradient(90deg,#0d1733d1,#0d173352),#1d2c5c url(/a/sky.webp) center/cover}.sky h1{text-shadow:0 2px 24px #0a1128}@media(max-width:600px){.sky{background-image:linear-gradient(#0d1733b8,#0d173370),url(/a/sky-s.webp)}}
+.stackv{display:grid;gap:14px}.gap{gap:28px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,48px);align-items:start}
+.mute{color:var(--mute)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums;text-align:right}
+header{background:var(--main);color:var(--cream);border-bottom:3px solid var(--red)}header .in{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px/1 var(--d);background:none;border:0;color:inherit;padding:2px 0;min-height:48px;cursor:pointer}.logo img{display:block;height:38px;width:auto}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto}
+nav button{flex:none;background:none;position:relative;z-index:1;border:0;color:var(--cream);font:800 16px var(--d);padding:0 12px 2px;min-height:48px;cursor:pointer;transition:color .2s}nav button:hover{background:#ffffff1f}
+nav button[aria-current=page]{color:var(--ink);background:none}
+button{font:700 16px/1.2 var(--b)}.btn{font:800 17px/1.2 var(--d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px 10px;border:2px solid var(--main);border-radius:4px;background:var(--main);color:#fff4dc;text-decoration:none;cursor:pointer}
+.btn:hover{background:#28589c}.btn.alt,.main .btn:not(.sun){background:var(--cream);border-color:#a98f68;color:var(--ink)}.btn.alt:hover,.main .btn:not(.sun):hover{background:#ffe5b0}.btn.sun{background:var(--red);border-color:var(--red);color:#fff4dc}.btn.sun:hover{background:#b02d17;border-color:#b02d17}
+.btn.s{min-height:44px;padding:6px 12px;font-size:15px}.btn:disabled{opacity:.5;cursor:default}
+.txt{background:none;border:0;color:var(--deep);text-decoration:underline;padding:10px 0;min-height:44px;cursor:pointer;font-weight:500}.main .txt{color:var(--cream)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.main :focus-visible,header :focus-visible,.dark :focus-visible{outline-color:var(--sun)}
+label{display:grid;gap:4px;font-weight:500}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+input,select,textarea{font:400 16px/1.4 var(--b);color:var(--ink);background:#fff;border:1.5px solid #988063;border-radius:4px;padding:9px 11px;width:100%;min-height:44px}
+textarea{min-height:92px;resize:vertical}input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--main)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.form .all{grid-column:1/-1}
+.err{color:#a3130b;font-weight:700}.err:empty{display:none}
+.hp{position:absolute;left:-9999px}
+table{width:100%;border-collapse:collapse}.scroll{overflow-x:auto}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:14px;padding:8px 10px 8px 0;border-bottom:2px solid var(--ink)}th.num{text-align:right}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}tr.me td{background:#ffe9bd}tr.me td:first-child{padding-left:8px}
+.item{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px}.item:last-child{border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:1px 8px;border-radius:3px;background:var(--wash);border:1px solid var(--line)}
+.tag.ok{color:var(--ok);background:#e6f4ea;border-color:#b9dcc5}.tag.bad{color:#a3130b;background:#fdeae8;border-color:#f1bdb8}.tag.sun{color:#5a3800;background:#ffe9bd;border-color:#eec77c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px}.stats b{display:block;font:800 40px/1.1 var(--d)}
+.bar{height:12px;background:#ffffff2b;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.quiet{padding:22px;background:var(--wash);border-radius:4px}
+footer a{color:var(--sun)}.foot2{color:#d9cdb4}
+fieldset.pick{border:0;margin:0;padding:0}.pick legend{font-weight:500;padding:0 0 6px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:42px;font-weight:700;cursor:pointer;position:relative;transition:color .2s}.seg label:has(:checked){color:#fff}.seg:has(:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.seg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+/* The tear-off flyer: every referral code is a strip someone can pull. */
+.flyer{color:var(--ink);width:min(100%,400px);margin:0 auto;transform:rotate(-1.6deg);filter:drop-shadow(0 8px 8px #0000004d);position:relative}
+.flyer::before,.flyer::after{content:"";position:absolute;top:-12px;width:84px;height:26px;background:#ffc263e0}.flyer::before{left:-22px;transform:rotate(-32deg)}.flyer::after{right:-22px;transform:rotate(30deg)}
+.kai{position:absolute;z-index:1;width:clamp(130px,34vw,200px);height:auto;right:-34px;top:-96px;pointer-events:none}.flyer .top{background:var(--cream);padding:34px 24px 20px;display:grid;gap:8px}.flyer .big{font:800 clamp(34px,9vw,50px)/1.05 var(--d);color:var(--red);overflow-wrap:anywhere}
+.tabs{display:grid;grid-template-columns:repeat(8,1fr);border-top:1.5px dashed #bfa67c;align-items:start}
+.tabs span{writing-mode:vertical-rl;height:124px;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--b);border-right:1.5px dashed #bfa67c;background:var(--cream);white-space:nowrap}
+.tabs span:last-child{border:0}.tabs .gone{visibility:hidden}.tabs .bent{transform:rotate(5deg) translateY(4px);transform-origin:top;box-shadow:3px 5px 5px #0002}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin:0;padding:0;list-style:none}.steps li{border-top:4px solid var(--red);padding-top:12px;display:grid;gap:6px;align-content:start}
+.pts td:last-child{font:800 19px/1.3 var(--d);text-align:right;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:4px;height:150px}.cols div{flex:1;display:grid;align-content:end;text-align:center;font-size:13px;height:100%}.cols i{display:block;background:var(--main);border-radius:2px 2px 0 0}
+dialog{border:0;border-top:5px solid var(--red);border-radius:6px;background:#fffaec;padding:24px;width:min(94vw,560px);max-height:90vh;color:var(--ink);overflow:auto}dialog::backdrop{background:#0d1733c4}dialog img{max-width:100%;display:block;margin:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--night);color:var(--cream);padding:12px 18px;border-radius:4px;z-index:9;max-width:90vw;box-shadow:0 6px 20px #0005}#toast:empty{display:none}
+.busy{cursor:progress}
+/* Motion. All of it is off for people who ask their device for less. */
+.btn,.txt,nav button,.logo,.heart{transition:transform .16s cubic-bezier(.3,1.6,.6,1),background-color .15s}.btn:active,.heart:active{transform:scale(.93)}nav button:active,.txt:active,.logo:active{transform:scale(.96)}
+.sk{border-radius:6px;background:linear-gradient(100deg,#f1e3c4 35%,#fff8e6 50%,#f1e3c4 65%) 0 0/300% 100%;animation:sk 1.3s linear infinite}@keyframes sk{from{background-position:100% 0}to{background-position:-50% 0}}
+nav{position:relative}nav .slide{position:absolute;top:0;bottom:0;left:0;background:var(--cream);pointer-events:none}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--main);border-radius:6px;overflow:hidden}.seg::before{content:"";position:absolute;inset:0 50% 0 0;background:var(--main);transition:transform .28s cubic-bezier(.3,1.2,.5,1)}.seg:has([value=t]:checked)::before{transform:translateX(100%)}
+.rv{opacity:0;transform:translateY(22px)}.rv.seen{opacity:1;transform:none;transition:opacity .5s,transform .55s cubic-bezier(.2,.8,.3,1)}
+.tick{position:relative}.tick::after{content:"";position:absolute;right:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.4L16 8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transform:scale(0);transition:transform .25s cubic-bezier(.3,1.9,.6,1)}.tick.good::after{transform:scale(1)}
+.btn.going::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.btn.going:disabled,.btn.sent:disabled{opacity:1}.btn.sent{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .3s}.btn.sent::before{content:"";width:16px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px)}@keyframes pop{50%{transform:scale(1.07)}}
+.fly{position:fixed;z-index:10;left:0;top:0;pointer-events:none;background:var(--sun);color:var(--ink);font-weight:700;padding:7px 13px;border-radius:4px;box-shadow:0 6px 16px #0004}
+.book{position:fixed;z-index:8;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--line);box-shadow:0 -8px 24px #0d173324;transform:translateY(110%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.3,1),visibility .3s}.book.on{transform:none;visibility:visible}
+.book .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.book b{overflow-wrap:anywhere}body:has(.book.on) #toast{bottom:88px}.pad{padding-bottom:110px}
+.heart{width:44px;height:44px;border:0;background:none;padding:9px;cursor:pointer;flex:none}.heart svg{display:block;width:26px;height:26px;overflow:visible}.heart path{fill:none;stroke:var(--main);stroke-width:2}.heart .f{fill:var(--main);stroke:none;clip-path:inset(100% 0 0 0);transition:clip-path .35s ease-out}.heart[aria-pressed=true] .f{clip-path:inset(0)}.heart[aria-pressed=true] svg{animation:beat .45s .12s}@keyframes beat{40%{transform:scale(1.28)}70%{transform:scale(.93)}}
+.sw{appearance:none;flex:none;position:relative;width:52px!important;height:30px!important;padding:0;border:0;border-radius:99px;background:#8a7766;cursor:pointer;transition:background-color .2s}.sw:checked{background:var(--main)}
+.sw::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:99px;background:#fff;transition:transform .3s cubic-bezier(.3,1.5,.6,1),width .16s}.sw:checked::before{transform:translateX(22px)}.sw:active::before{width:33px}.sw:checked:active::before{transform:translateX(13px)}
+.pills{position:relative;display:flex;gap:2px;width:fit-content;max-width:100%;overflow-x:auto;padding:4px;border-radius:99px;background:#f6e4bd}.pills button{flex:none;position:relative;border:0;background:none;color:var(--ink);font-weight:500;min-height:44px;padding:0 16px;border-radius:99px;cursor:pointer;transition:color .2s,transform .16s}.pills button:active{transform:scale(.95)}.pills [aria-pressed=true]{color:#fff}
+.pills i{position:absolute;left:0;top:4px;bottom:4px;border-radius:99px;background:var(--main);transition:transform .34s cubic-bezier(.3,1.25,.5,1),width .34s cubic-bezier(.3,1.25,.5,1)}
+[data-hold],.btn.load{position:relative;overflow:hidden;isolation:isolate}[data-hold]{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[data-hold]::after,.btn.load::after{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left}[data-hold]::after{background:#f9b9b2;transition:transform .2s}[data-hold].held::after{transform:none;transition:transform .9s linear}
+.btn.load:disabled{opacity:1}.btn.load::after{background:#3d7cc9;transform:scaleX(var(--p,0));transition:transform .25s}
+.search{position:relative;display:block;width:260px;max-width:100%;transition:width .32s cubic-bezier(.2,.9,.3,1)}.search svg{position:absolute;left:12px;top:12px;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;pointer-events:none}.search input{padding-left:42px}
+.search:has(:placeholder-shown):not(:focus-within){width:48px}.search:has(:placeholder-shown):not(:focus-within) input{cursor:pointer;color:transparent;padding-right:0}.search:not(:focus-within) input::placeholder{color:transparent}
+#menu{position:fixed;inset:auto;margin:0;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fffaec;color:var(--ink);box-shadow:0 12px 32px #0d173340;width:min(260px,calc(100vw - 16px))}#menu>*{display:flex;align-items:center;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:5px;background:none;color:var(--ink);font-weight:500;text-decoration:none;cursor:pointer}#menu>:hover{background:var(--wash)}
+main{position:relative}.shot{position:relative}.hand{position:absolute;inset:0;z-index:7;overflow:hidden;background:#fffaec;pointer-events:none}
+.main .btn,footer .btn{transition:transform .16s cubic-bezier(.3,1.6,.6,1),translate .25s cubic-bezier(.2,.8,.3,1),background-color .15s}
+[hidden]{display:none!important}
+/* Curves */
+.btn,input:not([type=checkbox],[type=radio]),select,textarea{border-radius:10px}.quiet,.seg,#menu,.sk{border-radius:14px}#menu>*{border-radius:9px}dialog{border-radius:20px}#toast{border-radius:12px}.tag{border-radius:99px;padding:1px 10px}.bar{border-radius:99px}.cols i{border-radius:6px 6px 0 0}
+.main{border-radius:0 0 32px 32px}footer.dark{border-radius:32px 32px 0 0}.book{border-radius:20px 20px 0 0}.flyer .top{border-radius:16px 16px 0 0}nav .slide{border-radius:12px 12px 0 0;top:5px}nav button{border-radius:12px 12px 0 0}.shot,.shot img{border-radius:12px}
+nav,.pills{scrollbar-width:none}nav::-webkit-scrollbar,.pills::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:830px){.home-hero .flyer{margin-top:84px}}
+@media(max-width:600px){header .in{justify-content:space-between}header nav{order:3;flex-basis:calc(100% + 32px);margin-inline:-16px}.logo{min-height:44px}.logo img{height:34px}nav button{min-height:44px}.kai{right:-8px;top:-84px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:8em 1fr;border:0;padding:3px 0;text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-size:14px}.stack td:empty{display:none}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<style>
+#demo{background:#ffc263;color:#2a1c14}#demo .in{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:3px;font-size:13px;line-height:1.3}
+#demo div div{display:flex;flex:none;gap:4px}#demo button{min-height:30px;padding:0 12px;font-size:13px;border:0;border-radius:99px;background:none;color:#2a1c14;cursor:pointer}#demo button[aria-pressed=true]{background:#2a1c14;color:#fff}@media(max-width:600px){#demo .more{display:none}}
+</style>
+<div id="demo"><div class="in"><span><b>Demo.</b> <span class="more">Everyone here is made up. Nothing you type is saved or sent.</span></span>
+<div><button data-as="KZ-DEV02" aria-pressed="false">Ambassador</button><button data-as="lead@example.com" aria-pressed="false">Admin</button></div></div></div>
+<script>
+window.DEMO = (() => {
+const TASKS = [{"rid":1,"id":"T1","title":"Share a Kaizen story","type":"STORY","brief":"Post a story that tags @kaizen.iitd, then upload a screenshot the same day.","active":"yes"},{"rid":2,"id":"T2","title":"Repost a Kaizen reel or post","type":"REPOST","brief":"Share it to your own feed from a public account and paste the link.","active":"yes"},{"rid":3,"id":"T3","title":"Make an original reel","type":"REEL","brief":"Any format. Two reviewers score it on reach, quality and message.","active":"yes"},{"rid":4,"id":"T4","title":"Share in a college group","type":"GROUP","brief":"Upload a screenshot that shows the group name and member count.","active":"yes"},{"rid":5,"id":"T5","title":"Bring in a society or NSS unit","type":"PARTNER","brief":"Send us the contact person. The team lead calls to confirm.","active":"yes"}];
+const core = (() => {
+/**
+ * Kaizen '27 Campus Ambassador portal: all the rules.
+ * Plain JavaScript with no imports, so the same file runs on the server, in the tests and in the static demo.
+ *
+ * Each request loads a snapshot of the tables, runs one route to completion without pausing,
+ * and hands back only the rows that changed. store.js saves those in the same transaction.
+ */
+
+/* ---------- Tables ---------- */
+
+var SCHEMA = {
+  Settings: ['key', 'value', 'about'],
+  Team: ['email', 'name', 'role', 'active', 'hash', 'resetHash', 'resetAt'],
+  Ambassadors: ['id', 'code', 'name', 'college', 'year', 'phone', 'email', 'instagram', 'followers', 'why', 'status',
+    'appliedAt', 'decidedAt', 'decidedBy', 'hash', 'resetHash', 'resetAt'],
+  Registrations: ['key', 'competition', 'name', 'email', 'phone', 'college', 'team', 'size', 'memberEmails', 'memberPhones',
+    'rawCode', 'ambId', 'status', 'flag', 'suggest', 'locked', 'attended', 'importedAt', 'decidedBy'],
+  Points_Log: ['at', 'ambId', 'source', 'ref', 'points', 'by', 'note'],
+  Tasks: ['id', 'title', 'type', 'brief', 'link', 'opens', 'due', 'weekly', 'points', 'active'],
+  Submissions: ['id', 'ambId', 'taskId', 'type', 'link', 'fileId', 'fileHash', 'note', 'at', 'day', 'status', 'score1', 'by1',
+    'score2', 'by2', 'points', 'reason', 'reviewedAt', 'flag', 'spot'],
+  Claims: ['id', 'ambId', 'email', 'competition', 'at', 'status', 'by', 'reason'],
+  Kit: ['id', 'title', 'kind', 'url', 'caption', 'active'],
+  Notices: ['id', 'at', 'text', 'by'],
+  Limits: ['key', 'count', 'until']
+};
+var NUMERIC = { size: 1, points: 1, score1: 1, score2: 1, followers: 1, count: 1, until: 1 };
+
+var DEFAULTS = [
+  ['FEST_NAME', "Kaizen '27", 'Shown across the portal'],
+  ['FEST_DATES', '5, 6 and 7 February 2027, IIT Delhi', 'Shown on the public page once filled in'],
+  ['APPLY_OPEN', 'yes', 'yes or no'],
+  ['UNSTOP_URL', '', 'Main Unstop link that ambassadors share'],
+  ['WHATSAPP_URL', '', 'WhatsApp community invite, shown only after login'],
+  ['CONTACT', '', 'Contact line on the public page'],
+  ['TARGET_REGS', 500, 'Registration target shown to the team'],
+  ['REG', 10, 'Points: valid registration'],
+  ['TEAM_EXTRA', 5, 'Points: each extra team member'],
+  ['ATTEND', 10, 'Points: referred registration attends the fest'],
+  ['STORY', 3, 'Points: Instagram story'],
+  ['STORY_CAP', 1, 'Stories per day'],
+  ['REPOST', 8, 'Points: feed post or reel repost'],
+  ['REPOST_CAP', 3, 'Reposts per week'],
+  ['REEL_MIN', 15, 'Points: lowest score for an original reel'],
+  ['REEL_MAX', 25, 'Points: highest score for an original reel'],
+  ['REEL_CAP', 2, 'Original reels per week'],
+  ['GROUP', 2, 'Points: group share'],
+  ['GROUP_CAP', 5, 'Group shares per week'],
+  ['PARTNER', 30, 'Points: partner society or NSS unit'],
+  ['WEEK_BONUS', 10, "Points: finishing all of a week's tasks"],
+  ['CERT_MIN', 50, 'Points needed for a certificate'],
+  ['TOP_N', 10, 'How many get excellence certificates and recommendation letters'],
+  ['SPOT_PCT', 20, 'Percent of group shares picked for a spot check']
+];
+
+/* ---------- Clock (IST everywhere) ---------- */
+
+function nowMs_() { return ENV_.now ? ENV_.now() : Date.now(); }
+function stamp_(ms) { return new Date((ms || nowMs_()) + 19800000).toISOString().slice(0, 19).replace('T', ' '); }
+function today_() { return stamp_().slice(0, 10); }
+function monday_(day) {
+  var d = new Date(day + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+  return d.toISOString().slice(0, 10);
+}
+
+/* ---------- This request's data ---------- */
+
+// Safe as globals: they are set and used inside run_, which never awaits, so requests can't mix.
+var ENV_ = {}, DB_ = {}, MAIL_ = [], FILES_ = [], NET_ = null;
+
+function T_(name) { return DB_[name]; }
+function load_(snap) {
+  var db = {};
+  Object.keys(SCHEMA).forEach(function (name) {
+    db[name] = { rows: (snap[name] || []).map(function (raw) {
+      var o = {};
+      SCHEMA[name].forEach(function (c) { o[c] = raw[c] === null || raw[c] === undefined ? '' : raw[c]; });
+      Object.defineProperty(o, '_row', { value: raw.rid });
+      Object.defineProperty(o, '_was', { value: JSON.stringify(o) });
+      return o;
+    }) };
+  });
+  return db;
+}
+function changes_(only) {
+  var out = [];
+  Object.keys(DB_).forEach(function (name) {
+    if (only && name !== only) return;
+    var pick = function (o) { var v = {}; SCHEMA[name].forEach(function (c) { v[c] = o[c] === undefined || o[c] === null ? '' : o[c]; }); return v; };
+    var update = T_(name).rows.filter(function (o) { return o._row !== undefined && o._was !== JSON.stringify(o); }).map(function (o) { var v = pick(o); v.rid = o._row; return v; });
+    var insert = T_(name).rows.filter(function (o) { return o._row === undefined; }).map(pick);
+    if (update.length || insert.length) out.push({ table: name, update: update, insert: insert });
+  });
+  return out;
+}
+function add_(name, o) { T_(name).rows.push(o); return o; }
+function find_(name, fn) { return T_(name).rows.filter(fn)[0]; }
+function settings_() {
+  var s = {};
+  DEFAULTS.forEach(function (d) { s[d[0]] = d[1]; });
+  T_('Settings').rows.forEach(function (r) {
+    if (!(r.key in s)) return;
+    s[r.key] = typeof s[r.key] === 'number' ? (r.value === '' || isNaN(r.value) ? s[r.key] : Number(r.value)) : r.value;
+  });
+  return s;
+}
+
+/* ---------- Request handling ---------- */
+
+/** who: any | amb | team | lead.  write: takes the lock, so two people never overwrite each other. */
+var ROUTES = {
+  home: { who: 'any', run: home_ },
+  apply: { who: 'any', write: true, run: apply_ },
+  login: { who: 'any', write: true, run: login_ },
+  forgot: { who: 'any', write: true, run: forgot_ },
+  me: { who: 'amb', run: me_ },
+  submit: { who: 'amb', write: true, run: submit_ },
+  claim: { who: 'amb', write: true, run: claim_ },
+  team: { who: 'team', run: team_ },
+  proof: { who: 'team', run: proof_ },
+  review: { who: 'team', write: true, run: review_ },
+  passGroups: { who: 'team', write: true, run: passGroups_ },
+  reopen: { who: 'lead', write: true, run: reopen_ },
+  decide: { who: 'lead', write: true, run: decide_ },
+  status: { who: 'lead', write: true, run: status_ },
+  resetPass: { who: 'lead', write: true, run: resetPass_ },
+  adjust: { who: 'lead', write: true, run: adjust_ },
+  importRegs: { who: 'lead', write: true, run: importRegs_ },
+  resolve: { who: 'lead', write: true, run: resolve_ },
+  decideClaim: { who: 'lead', write: true, run: decideClaim_ },
+  findRegs: { who: 'team', run: findRegs_ },
+  attend: { who: 'team', write: true, run: attend_ },
+  saveTask: { who: 'lead', write: true, run: saveTask_ },
+  saveKit: { who: 'lead', write: true, run: saveKit_ },
+  notice: { who: 'lead', write: true, run: notice_ },
+  saveSettings: { who: 'lead', write: true, run: saveSettings_ },
+  saveMember: { who: 'lead', write: true, run: saveMember_ }
+};
+
+/** One pass over the rules. Synchronous on purpose. */
+function run_(route, req, snap, env) {
+  ENV_ = env; DB_ = load_(snap); MAIL_ = []; FILES_ = []; NET_ = null;
+  try {
+    var user = route.who === 'any' ? null : user_(req.token, route.who);
+    var data = route.run(req.args || {}, user) || {};
+    return { data: data, changes: route.write ? changes_() : [], mail: MAIL_, files: FILES_ };
+  } catch (e) {
+    if (!e.expected) throw e;
+    // A refused request saves nothing except the count of tries.
+    return { error: e, changes: route.write ? changes_('Limits') : [], mail: [], files: [] };
+  } finally { DB_ = {}; }
+}
+
+/**
+ * env: { store, files, crypto, secret, siteUrl, sendMail (or null), leadEmail, leadPass, now }
+ */
+async function handle(req, env) {
+  try {
+    var route = req && Object.prototype.hasOwnProperty.call(ROUTES, req.fn) ? ROUTES[req.fn] : null;
+    if (!route) fail_('Unknown request.');
+    var out;
+    await env.store.transact(!!route.write, async function (snap) {
+      out = run_(route, req, snap, env);
+      for (var f of out.files) await env.files.put(f.path, f.bytes, f.type);
+      return out.changes;
+    });
+    if (out.error) throw out.error;
+    if (out.data.file) out.data = { image: await env.files.get(out.data.file) };
+    if (out.mail.length) out.data.mail = await deliver_(out.mail, env);
+    return { ok: true, data: out.data };
+  } catch (e) {
+    if (e.code === '55P03') { e = new Error('The portal is busy. Try again in a few seconds.'); e.expected = true; }
+    if (!e.expected) console.error(e && e.stack || e);
+    return { ok: false, error: e.expected ? e.message : 'Something went wrong on our side. Try again, and tell the team if it keeps happening.', login: !!e.login };
+  }
+}
+/** With no mail service, or if a mail fails, the lead gets the message to pass on by WhatsApp. */
+async function deliver_(list, env) {
+  var failed = [];
+  for (var m of list) {
+    try { if (!env.sendMail) throw new Error('off'); await env.sendMail(m); }
+    catch (e) { if (env.sendMail) console.error('mail', e && e.message); if (m.pass) failed.push({ to: m.to, phone: m.phone || '', body: m.body }); }
+  }
+  return { failed: failed };
+}
+
+function fail_(msg, login) { var e = new Error(msg); e.expected = true; e.login = login; throw e; }
+function text_(v, max, label) {
+  var s = String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim();
+  if (label && !s) fail_(label + ' is needed.');
+  if (s.length > max) fail_((label || 'That text') + ' is too long (limit ' + max + ' characters).');
+  return s;
+}
+function email_(v) {
+  var s = text_(v, 120, 'Email').toLowerCase();
+  if (!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/.test(s)) fail_("That email address doesn't look right.");
+  return s;
+}
+function phone_(v) { return String(v || '').replace(/\D/g, '').slice(-10); }
+function link_(v, needed) {
+  var s = text_(v, 500, needed ? 'Link' : '');
+  if (s && !/^https:\/\/[^\s"'<>\\]+$/i.test(s)) fail_('Links must start with https://');
+  return s;
+}
+function date_(v) {
+  var s = String(v || '');
+  if (s && !/^\d{4}-\d{2}-\d{2}$/.test(s)) fail_('Dates must look like 2027-01-04.');
+  return s;
+}
+function nextId_(name, prefix) {
+  var top = T_(name).rows.reduce(function (m, r) {
+    return r.id.indexOf(prefix) === 0 ? Math.max(m, parseInt(r.id.slice(prefix.length), 10) || 0) : m;
+  }, 0);
+  return prefix + (top + 1);
+}
+function need_(name, id) { return find_(name, function (r) { return r.id === id; }) || fail_('That item no longer exists. Refresh the page.'); }
+
+/* ---------- Sign-in ---------- */
+
+function passcode_() {
+  if (ENV_.passcode) return ENV_.passcode;
+  var abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', out = '';
+  while (out.length < 8) { var b = ENV_.crypto.random(1)[0]; if (b < 248) out += abc.charAt(b % 31); }
+  return out;
+}
+function sign_(s) { return ENV_.crypto.hmac(s, ENV_.secret); }
+function hash_(owner, pass) { return sign_('pass|' + owner + '|' + String(pass).toUpperCase().replace(/[^A-Z0-9]/g, '')); }
+function token_(kind, id, hash) {
+  var body = [kind, encodeURIComponent(id), nowMs_() + 7 * 864e5, hash.slice(0, 10)].join('|');
+  return body + '|' + sign_('token|' + body);
+}
+function user_(token, who) {
+  var p = String(token || '').split('|');
+  var body = p.slice(0, 4).join('|');
+  if (p.length !== 5 || sign_('token|' + body) !== p[4] || Number(p[2]) < nowMs_()) fail_('Please sign in again.', true);
+  var id = decodeURIComponent(p[1]);
+  var amb = p[0] === 'a';
+  var u = amb ? find_('Ambassadors', function (r) { return r.id === id; })
+    : find_('Team', function (r) { return r.email === id; });
+  if (!u || !u.hash || u.hash.slice(0, 10) !== p[3] || !(amb ? onRoll_(u) : u.active === 'yes')) fail_('Please sign in again.', true);
+  if (amb !== (who === 'amb') || (who === 'lead' && u.role !== 'Lead')) fail_("Your account can't do that.");
+  return u;
+}
+function onRoll_(a) { return a.status === 'Active' || a.status === 'Warned'; }
+
+function limit_(key, max, seconds, msg) {
+  var k = sign_('limit|' + key), now = nowMs_(), r = find_('Limits', function (x) { return x.key === k; });
+  if (!r) r = add_('Limits', { key: k, count: 0, until: 0 });
+  if (r.until < now) { r.count = 0; r.until = now + seconds * 1000; }
+  if (r.count >= max) fail_(msg);
+  r.count++;
+}
+
+function accounts_(login) {
+  var mail = String(login || '').trim().toLowerCase(), code = compact_(login);
+  var list = T_('Team').rows.filter(function (t) { return t.active === 'yes' && t.email === mail; })
+    .map(function (t) { return { kind: 't', id: t.email, row: t }; });
+  T_('Ambassadors').rows.forEach(function (a) {
+    if (onRoll_(a) && (a.email === mail || (code && (compact_(a.code) === code || compact_(a.id) === code)))) list.push({ kind: 'a', id: a.id, row: a });
+  });
+  return list;
+}
+function login_(q) {
+  var login = text_(q.login, 120, 'Your code or email'), pass = text_(q.pass, 40, 'Passcode');
+  // The very first sign-in creates the first lead, from the secrets set at deployment.
+  if (!T_('Team').rows.length && ENV_.leadEmail && ENV_.leadPass) {
+    var first = ENV_.leadEmail.toLowerCase();
+    add_('Team', { email: first, name: 'Portal owner', role: 'Lead', active: 'yes', hash: hash_(first, ENV_.leadPass) });
+  }
+  var list = accounts_(login).filter(function (a) { return !q.side || a.kind === q.side; });
+  limit_('login|' + (list.length ? list[0].id : login.toLowerCase()), 8, 900, 'Too many tries. Wait 15 minutes, then try again.');
+  for (var i = 0; i < list.length; i++) {
+    var a = list[i], h = hash_(a.id, pass);
+    var viaReset = a.row.resetHash && a.row.resetHash === h && a.row.resetAt > stamp_(nowMs_() - 864e5);
+    if (viaReset) a.row.hash = h;
+    if (a.row.hash && a.row.hash === h) {
+      if (viaReset) a.row.resetHash = a.row.resetAt = '';
+      return { token: token_(a.kind, a.id, h), kind: a.kind };
+    }
+  }
+  fail_("That code and passcode don't match.");
+}
+/** The old passcode keeps working until the emailed one is used, so nobody can lock a person out. */
+function forgot_(q) {
+  if (!ENV_.sendMail) fail_('Message your team lead on WhatsApp. They can give you a new passcode.');
+  var login = text_(q.login, 120, 'Your code or email');
+  limit_('forgot|' + login.toLowerCase(), 3, 3600, 'We already sent one. Check your inbox and spam folder.');
+  accounts_(login).forEach(function (a) {
+    limit_('forgotId|' + a.id, 3, 3600, 'We already sent one. Check your inbox and spam folder.');
+    var pass = passcode_();
+    a.row.resetHash = hash_(a.id, pass); a.row.resetAt = stamp_();
+    mail_(a.row.email, 'Your new Kaizen portal passcode', 'Hi ' + a.row.name + ',\n\nYour new passcode is ' + pass +
+      '\nIt works for 24 hours, and becomes your passcode once you sign in with it.\n\n' + url_() + "\n\nDidn't ask for this? Ignore this email. Your old passcode still works.");
+  });
+  return {};
+}
+function url_() { return ENV_.siteUrl || ''; }
+function mail_(to, subject, body, pass, phone) { MAIL_.push({ to: to, subject: subject, body: body, pass: pass, phone: phone }); }
+
+/* ---------- Points: one log, everything else is a sum of it ---------- */
+
+/**
+ * Makes the log agree with the truth: for this source and reference, `ambId` should hold `points`.
+ * Writes only the difference, so imports can be repeated and every correction leaves a trail.
+ */
+function settle_(source, ref, ambId, points, by, note) {
+  if (!NET_) {
+    NET_ = { sums: {} };
+    T_('Points_Log').rows.forEach(function (p) {
+      var k = p.source + '|' + p.ref, s = NET_.sums[k] = NET_.sums[k] || {};
+      s[p.ambId] = (s[p.ambId] || 0) + p.points;
+    });
+  }
+  var key = source + '|' + ref, held = NET_.sums[key] = NET_.sums[key] || {};
+  if (ambId && !(ambId in held)) held[ambId] = 0;
+  Object.keys(held).forEach(function (id) {
+    var diff = (id === ambId ? points : 0) - held[id];
+    if (!diff) return;
+    held[id] += diff;
+    add_('Points_Log', { at: stamp_(), ambId: id, source: source, ref: ref, points: diff, by: by, note: note || '' });
+  });
+}
+function settleReg_(r, s, by) {
+  var on = r.status === 'Credited' ? r.ambId : '';
+  settle_('Registration', r.key, on, s.REG + s.TEAM_EXTRA * (Math.max(1, r.size) - 1), by);
+  settle_('Attendance', r.key, on, r.attended === 'yes' ? s.ATTEND : 0, by);
+}
+
+/** Standings, optionally as they stood just before a moment (used for last week's ranks). */
+function board_(before) {
+  var pts = {}, regs = {}, att = {};
+  T_('Points_Log').rows.forEach(function (p) { if (!before || p.at < before) pts[p.ambId] = (pts[p.ambId] || 0) + p.points; });
+  T_('Registrations').rows.forEach(function (r) {
+    if (r.status !== 'Credited' || (before && r.importedAt >= before)) return;
+    regs[r.ambId] = (regs[r.ambId] || 0) + 1;
+    if (r.attended === 'yes') att[r.ambId] = (att[r.ambId] || 0) + 1;
+  });
+  var list = T_('Ambassadors').rows.filter(onRoll_).map(function (a) {
+    return { id: a.id, name: a.name, college: a.college, points: pts[a.id] || 0, regs: regs[a.id] || 0, attended: att[a.id] || 0 };
+  });
+  list.sort(function (a, b) { return b.points - a.points || b.attended - a.attended || b.regs - a.regs || (a.id < b.id ? -1 : 1); });
+  list.forEach(function (a, i) { a.rank = i + 1; });
+  return list;
+}
+function boardWithMoves_() {
+  var cut = monday_(today_()) + ' 00:00:00', old = {}, any = false;
+  board_(cut).forEach(function (a) { old[a.id] = a; if (a.points) any = true; });
+  return board_().map(function (a) {
+    a.move = any && old[a.id] ? old[a.id].rank - a.rank : 0;
+    a.week = a.points - (old[a.id] ? old[a.id].points : 0);
+    return a;
+  });
+}
+/** What outsiders may see: no IDs, since an ID is half of a login. */
+function openBoard_(list, mine) {
+  return list.map(function (a) {
+    return { rank: a.rank, name: a.name, college: a.college, points: a.points, regs: a.regs, move: a.move, me: !!mine && a.id === mine };
+  });
+}
+
+/* ---------- Public ---------- */
+
+function rules_(s) {
+  var o = {};
+  ['FEST_NAME', 'FEST_DATES', 'APPLY_OPEN', 'UNSTOP_URL', 'CONTACT', 'REG', 'TEAM_EXTRA', 'ATTEND', 'STORY', 'STORY_CAP', 'REPOST', 'REPOST_CAP',
+    'REEL_MIN', 'REEL_MAX', 'REEL_CAP', 'GROUP', 'GROUP_CAP', 'PARTNER', 'WEEK_BONUS', 'CERT_MIN', 'TOP_N'].forEach(function (k) { o[k] = s[k]; });
+  return o;
+}
+function home_() { return { rules: rules_(settings_()), board: openBoard_(boardWithMoves_()) }; }
+
+function apply_(q) {
+  var s = settings_();
+  if (s.APPLY_OPEN !== 'yes') fail_('Applications are closed right now.');
+  if (q.website) return {}; // hidden field: only bots fill it
+  limit_('apply', 120, 3600, 'We are getting a lot of applications. Try again in an hour.');
+  var a = {
+    name: text_(q.name, 80, 'Name'), college: text_(q.college, 120, 'College'), year: text_(q.year, 30, 'Year'),
+    phone: phone_(q.phone), email: email_(q.email),
+    instagram: text_(q.instagram, 60, 'Instagram handle').replace(/^.*instagram\.com\//i, '').replace(/^@/, '').replace(/[\/?].*$/, '').toLowerCase(),
+    followers: Math.max(0, Math.min(1e8, parseInt(q.followers, 10) || 0)), why: text_(q.why, 600, 'Your reason'),
+    status: 'Applied', appliedAt: stamp_()
+  };
+  if (a.phone.length !== 10) fail_('Enter a 10-digit phone number.');
+  if (!/^[a-z0-9._]{1,30}$/.test(a.instagram)) fail_("That Instagram handle doesn't look right.");
+  if (find_('Ambassadors', function (r) { return r.email === a.email || r.phone === a.phone; })) fail_('We already have an application with that email or phone.');
+  a.id = nextId_('Ambassadors', 'APP-');
+  add_('Ambassadors', a);
+  return {};
+}
+
+/* ---------- Ambassador ---------- */
+
+function capOf_(type, s) {
+  return { STORY: [s.STORY_CAP, 'day'], REPOST: [s.REPOST_CAP, 'week'], REEL: [s.REEL_CAP, 'week'], GROUP: [s.GROUP_CAP, 'week'] }[type] || null;
+}
+function usedOf_(ambId, type, period) {
+  var t = today_(), wk = monday_(t);
+  return T_('Submissions').rows.filter(function (x) {
+    return x.ambId === ambId && x.type === type && x.status !== 'Rejected' && (period === 'day' ? x.day === t : monday_(x.day) === wk);
+  }).length;
+}
+function openTask_(t) { var d = today_(); return t.active === 'yes' && (!t.opens || t.opens <= d) && (!t.due || t.due >= d); }
+
+function me_(q, u) {
+  var s = settings_(), board = boardWithMoves_(), mine = board.filter(function (a) { return a.id === u.id; })[0];
+  var bySource = {};
+  T_('Points_Log').rows.forEach(function (p) { if (p.ambId === u.id) bySource[p.source] = (bySource[p.source] || 0) + p.points; });
+  var titles = {};
+  T_('Tasks').rows.forEach(function (t) { titles[t.id] = t.title; });
+  var comps = {};
+  T_('Registrations').rows.forEach(function (r) { if (r.ambId === u.id && r.status === 'Credited') comps[r.competition] = (comps[r.competition] || 0) + 1; });
+  var subs = T_('Submissions').rows.filter(function (x) { return x.ambId === u.id; });
+  return {
+    rules: rules_(s), whatsapp: s.WHATSAPP_URL,
+    me: { id: u.id, code: u.code, name: u.name, college: u.college, status: u.status, rank: mine.rank, points: mine.points, regs: mine.regs, attended: mine.attended, move: mine.move, week: mine.week, of: board.length },
+    tenth: board.length > s.TOP_N ? board[s.TOP_N - 1].points : 0,
+    bySource: bySource, comps: comps, board: openBoard_(board, u.id),
+    tasks: T_('Tasks').rows.filter(openTask_).map(function (t) {
+      var cap = capOf_(t.type, s), used = cap ? usedOf_(u.id, t.type, cap[1]) : 0;
+      var own = subs.filter(function (x) { return x.taskId === t.id && x.status !== 'Rejected'; });
+      return { id: t.id, title: t.title, type: t.type, brief: t.brief, link: t.link, due: t.due, weekly: t.weekly, points: t.points,
+        left: cap ? Math.max(0, cap[0] - used) : t.type === 'CUSTOM' ? 1 - Math.min(1, own.length) : null, per: cap ? cap[1] : '', done: own.length };
+    }),
+    subs: subs.slice(-60).reverse().map(function (x) {
+      return { id: x.id, title: titles[x.taskId] || x.type, at: x.at, status: x.status, points: x.points, reason: x.reason };
+    }),
+    claims: T_('Claims').rows.filter(function (c) { return c.ambId === u.id; }).reverse().map(function (c) {
+      return { email: c.email, competition: c.competition, status: c.status, reason: c.reason };
+    }),
+    kit: T_('Kit').rows.filter(function (k) { return k.active === 'yes'; }),
+    notices: T_('Notices').rows.slice(-5).reverse().map(function (n) { return { at: n.at, text: n.text }; })
+  };
+}
+
+/** instagram.com/p/ABC/?igsh=... and /reel/ABC are the same post. */
+function sameLink_(url) {
+  var m = /^https:\/\/(?:www\.)?instagram\.com\/(?:[^\/]+\/)?(?:p|reel|reels)\/([\w-]+)/i.exec(url);
+  return m ? 'ig:' + m[1] : url.replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase();
+}
+
+function submit_(q, u) {
+  var s = settings_(), t = need_('Tasks', q.taskId);
+  if (!openTask_(t)) fail_('This task is closed.');
+  var live = T_('Submissions').rows.filter(function (x) { return x.status !== 'Rejected'; });
+  var cap = capOf_(t.type, s);
+  if (cap && usedOf_(u.id, t.type, cap[1]) >= cap[0]) fail_("You've reached the limit for this task " + (cap[1] === 'day' ? 'today.' : 'this week.'));
+  if (t.type === 'CUSTOM' && live.some(function (x) { return x.ambId === u.id && x.taskId === t.id; })) fail_("You've already sent this one.");
+
+  var needLink = t.type === 'REPOST' || t.type === 'REEL', needShot = t.type === 'STORY' || t.type === 'GROUP';
+  var x = {
+    id: nextId_('Submissions', 'S'), ambId: u.id, taskId: t.id, type: t.type, link: link_(q.link, needLink),
+    note: text_(q.note, 600, t.type === 'PARTNER' ? 'Contact details' : t.type === 'GROUP' ? 'Group name and member count' : ''),
+    at: stamp_(), day: today_(), status: 'Pending', flag: '', spot: ''
+  };
+  if (needLink && sameLink_(x.link).indexOf('ig:') !== 0) fail_('Paste the link to the Instagram post or reel itself.');
+  if (needShot && !q.image) fail_('Add a screenshot.');
+  if (t.type === 'CUSTOM' && !x.link && !q.image && !x.note) fail_('Add a link, a screenshot or a note.');
+
+  if (x.link) live.forEach(function (o) {
+    if (!o.link || sameLink_(o.link) !== sameLink_(x.link)) return;
+    if (o.ambId === u.id) fail_("You've already sent that link.");
+    x.flag = 'Same link as ' + o.id + ' from ' + o.ambId;
+  });
+  if (q.image) {
+    var m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/.exec(q.image);
+    if (!m) fail_('The screenshot must be a JPG, PNG or WebP image.');
+    if (m[2].length > 8e6) fail_('That image is too large. Keep it under 6 MB.');
+    var bytes = Uint8Array.from(atob(m[2]), function (c) { return c.charCodeAt(0); });
+    x.fileHash = ENV_.crypto.sha256(bytes);
+    live.forEach(function (o) {
+      if (o.fileHash !== x.fileHash) return;
+      if (o.ambId === u.id) fail_("You've already sent that screenshot.");
+      x.flag = 'Same screenshot as ' + o.id + ' from ' + o.ambId;
+    });
+    x.fileId = x.id + '-' + ENV_.crypto.hex(8) + '.' + m[1].slice(6);
+    FILES_.push({ path: x.fileId, bytes: bytes, type: m[1] });
+  }
+  if (t.type === 'GROUP' && Math.random() * 100 < s.SPOT_PCT) x.spot = 'yes';
+  add_('Submissions', x);
+  return {};
+}
+
+function claim_(q, u) {
+  var c = { email: email_(q.email), competition: text_(q.competition, 120, 'Competition') };
+  var open = T_('Claims').rows.filter(function (r) { return r.ambId === u.id && r.status === 'Pending'; });
+  if (open.some(function (r) { return r.email === c.email && r.competition === c.competition; })) fail_("You've already sent that claim.");
+  if (open.length >= 15) fail_('You have 15 claims waiting. Let the team clear those first.');
+  add_('Claims', { id: nextId_('Claims', 'C'), ambId: u.id, email: c.email, competition: c.competition, at: stamp_(), status: 'Pending' });
+  return {};
+}
+
+/* ---------- Team: overview ---------- */
+
+function collegeKey_(c) { return String(c || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+function team_(q, u) {
+  var s = settings_(), lead = u.role === 'Lead', ambs = {}, titles = {};
+  T_('Ambassadors').rows.forEach(function (a) { ambs[a.id] = a; });
+  T_('Tasks').rows.forEach(function (t) { titles[t.id] = t; });
+  var out = {
+    rules: rules_(s), user: { name: u.name, email: u.email, role: u.role }, today: today_(),
+    queue: T_('Submissions').rows.filter(function (x) { return x.status === 'Pending' || x.status === 'Second review'; }).map(function (x) {
+      var a = ambs[x.ambId] || {};
+      return { id: x.id, amb: a.name, ambId: x.ambId, handle: a.instagram, title: (titles[x.taskId] || {}).title || x.type, type: x.type, link: x.link, hasFile: !!x.fileId,
+        note: x.note, at: x.at, late: x.at < stamp_(nowMs_() - 1728e5), status: x.status, score1: x.score1, mine: x.by1 === u.email, flag: x.flag, spot: x.spot,
+        worth: x.type === 'CUSTOM' ? (titles[x.taskId] || {}).points || 0 : s[x.type] };
+    }),
+    done: T_('Submissions').rows.filter(function (x) { return x.status === 'Approved' || x.status === 'Rejected'; }).slice(-30).reverse().map(function (x) {
+      return { id: x.id, amb: (ambs[x.ambId] || {}).name, title: (titles[x.taskId] || {}).title || x.type, status: x.status, points: x.points, by: x.by2 || x.by1, at: x.reviewedAt, reason: x.reason };
+    })
+  };
+  if (!lead) return out;
+
+  var regs = T_('Registrations').rows, days = {}, credited = 0, attended = 0, gaps = {}, covered = {};
+  var board = boardWithMoves_(), byId = {};
+  board.forEach(function (b) { byId[b.id] = b; covered[collegeKey_(b.college)] = 1; });
+  regs.forEach(function (r) {
+    if (r.status === 'Void') return;
+    var d = r.importedAt.slice(0, 10); days[d] = (days[d] || 0) + 1;
+    if (r.status === 'Credited') credited++;
+    if (r.attended === 'yes') attended++;
+    var k = collegeKey_(r.college);
+    if (k && !covered[k]) { gaps[k] = gaps[k] || { college: r.college, regs: 0 }; gaps[k].regs++; }
+  });
+  out.target = s.TARGET_REGS;
+  out.counts = { regs: regs.filter(function (r) { return r.status !== 'Void'; }).length, credited: credited, attended: attended, today: days[out.today] || 0,
+    active: board.length, colleges: Object.keys(covered).length };
+  out.days = days;
+  out.gaps = Object.keys(gaps).map(function (k) { return gaps[k]; }).sort(function (a, b) { return b.regs - a.regs; }).slice(0, 12);
+  out.board = board;
+  out.lastWeek = board_(monday_(out.today) + ' 00:00:00').slice(0, 3);
+  out.ambs = T_('Ambassadors').rows.map(function (a) {
+    var b = byId[a.id] || {};
+    return { id: a.id, code: a.code, name: a.name, college: a.college, year: a.year, phone: a.phone, email: a.email, instagram: a.instagram, followers: a.followers, why: a.why,
+      status: a.status, appliedAt: a.appliedAt, points: b.points || 0, regs: b.regs || 0, attended: b.attended || 0, rank: b.rank || '' };
+  });
+  out.flags = regs.filter(function (r) { return r.status === 'Flagged'; }).map(regView_);
+  out.claims = T_('Claims').rows.filter(function (c) { return c.status === 'Pending'; }).map(function (c) {
+    var hit = regs.filter(function (r) { return hasEmail_(r, c.email); });
+    return { id: c.id, amb: (ambs[c.ambId] || {}).name, ambId: c.ambId, email: c.email, competition: c.competition, at: c.at, matches: hit.map(regView_) };
+  });
+  out.comps = regs.reduce(function (l, r) { if (l.indexOf(r.competition) < 0) l.push(r.competition); return l; }, []);
+  out.tasks = T_('Tasks').rows; out.kit = T_('Kit').rows; out.notices = T_('Notices').rows.slice(-10).reverse();
+  out.settings = DEFAULTS.map(function (d) { return { key: d[0], value: s[d[0]], about: d[2], number: typeof d[1] === 'number' }; });
+  out.team = T_('Team').rows.map(function (t) { return { email: t.email, name: t.name, role: t.role, active: t.active }; });
+  return out;
+}
+function regView_(r) {
+  return { key: r.key, competition: r.competition, name: r.name, email: r.email, college: r.college, team: r.team, size: r.size, rawCode: r.rawCode, ambId: r.ambId,
+    status: r.status, flag: r.flag, suggest: r.suggest, attended: r.attended };
+}
+function hasEmail_(r, email) { return r.email === email || (',' + r.memberEmails + ',').indexOf(',' + email + ',') >= 0; }
+
+/* ---------- Team: reviewing proof ---------- */
+
+function proof_(q) {
+  var x = need_('Submissions', q.id);
+  if (!x.fileId) fail_('No screenshot was sent.');
+  return { file: x.fileId };
+}
+
+function review_(q, u) {
+  var x = need_('Submissions', q.id), s = settings_();
+  if (x.status !== 'Pending' && x.status !== 'Second review') fail_('Someone else has already reviewed this.');
+  if (!q.approve) {
+    x.reason = text_(q.reason, 300, 'A reason'); x.status = 'Rejected'; x.points = 0; x.reviewedAt = stamp_();
+    if (x.by1 && x.by1 !== u.email) x.by2 = u.email; else x.by1 = u.email;
+    return {};
+  }
+  if (x.type === 'REEL') {
+    var n = Number(q.score);
+    if (!(n >= s.REEL_MIN && n <= s.REEL_MAX)) fail_('Score the reel between ' + s.REEL_MIN + ' and ' + s.REEL_MAX + '.');
+    if (x.status === 'Pending') { x.score1 = n; x.by1 = u.email; x.status = 'Second review'; return { second: true }; }
+    if (x.by1 === u.email) fail_('A different reviewer has to give the second score.');
+    x.score2 = n; x.by2 = u.email;
+    approve_(x, Math.round((x.score1 + n) / 2), u);
+  } else {
+    x.by1 = u.email;
+    approve_(x, x.type === 'CUSTOM' ? need_('Tasks', x.taskId).points || 0 : s[x.type], u);
+  }
+  return {};
+}
+function approve_(x, points, u) {
+  x.status = 'Approved'; x.points = points; x.reason = ''; x.reviewedAt = stamp_();
+  settle_('Task', x.id, x.ambId, points, u.email);
+  weekBonus_(x, u);
+}
+/** Everyone who has every weekly task of that week approved gets the bonus; reopening one takes it back. */
+function weekBonus_(x, u) {
+  var t = find_('Tasks', function (r) { return r.id === x.taskId; });
+  if (!t || t.weekly !== 'yes' || !t.due) return;
+  var wk = monday_(t.due);
+  var set = T_('Tasks').rows.filter(function (r) { return r.active === 'yes' && r.weekly === 'yes' && r.due && monday_(r.due) === wk; });
+  var all = set.length > 0 && set.every(function (r) {
+    return T_('Submissions').rows.some(function (o) { return o.ambId === x.ambId && o.taskId === r.id && o.status === 'Approved'; });
+  });
+  settle_('Weekly bonus', wk + '|' + x.ambId, x.ambId, all ? settings_().WEEK_BONUS : 0, u.email);
+}
+/** Group shares are worth little, so only the spot-check sample needs opening one by one. */
+function passGroups_(q, u) {
+  var s = settings_(), n = 0;
+  T_('Submissions').rows.forEach(function (x) {
+    if (x.type === 'GROUP' && x.status === 'Pending' && !x.spot && !x.flag) { x.by1 = u.email; approve_(x, s.GROUP, u); n++; }
+  });
+  return { count: n };
+}
+function reopen_(q, u) {
+  var x = need_('Submissions', q.id);
+  if (x.status !== 'Approved' && x.status !== 'Rejected') fail_('This is already open.');
+  settle_('Task', x.id, x.ambId, 0, u.email, 'Reopened');
+  x.status = 'Pending'; x.points = x.score1 = x.score2 = ''; x.by1 = x.by2 = x.reason = x.reviewedAt = '';
+  weekBonus_(x, u);
+  return {};
+}
+
+/* ---------- Team: ambassadors ---------- */
+
+function decide_(q, u) {
+  var a = need_('Ambassadors', q.id);
+  if (a.status !== 'Applied' && a.status !== 'Rejected') fail_('This application is already decided.');
+  a.decidedAt = stamp_(); a.decidedBy = u.email;
+  if (!q.accept) { a.status = 'Rejected'; return {}; }
+  var n = T_('Ambassadors').rows.reduce(function (m, r) { return r.id.indexOf('KZ27-') === 0 ? Math.max(m, Number(r.id.slice(5)) || 0) : m; }, 0) + 1;
+  var first = (a.name.normalize('NFD').toUpperCase().match(/[A-Z]{2,}/) || ['CA'])[0].slice(0, 8);
+  a.id = 'KZ27-' + ('00' + n).slice(-Math.max(3, String(n).length));
+  a.code = 'KZ-' + first + (n < 10 ? '0' + n : n);
+  a.status = 'Active';
+  newPass_(a, "You're a Kaizen Campus Ambassador");
+  return { id: a.id, code: a.code };
+}
+function newPass_(a, subject) {
+  var pass = passcode_();
+  a.hash = hash_(a.id, pass); a.resetHash = a.resetAt = '';
+  mail_(a.email, subject, 'Hi ' + a.name + ',\n\nYour referral code: ' + a.code + '\nYour passcode: ' + pass + '\n\nSign in here: ' + url_() +
+    '\n\nAsk everyone who registers on Unstop because of you to enter your referral code. Keep the passcode to yourself.\n\nTeam Kaizen, NSS IIT Delhi', pass, a.phone);
+}
+function status_(q, u) {
+  var a = need_('Ambassadors', q.id);
+  if (['Active', 'Warned', 'Removed'].indexOf(q.status) < 0 || !a.code) fail_("That status can't be set.");
+  a.status = q.status; a.decidedBy = u.email; a.decidedAt = stamp_();
+  return {};
+}
+function resetPass_(q) {
+  var a = need_('Ambassadors', q.id);
+  if (!onRoll_(a)) fail_('This person is not an active ambassador.');
+  newPass_(a, 'Your new Kaizen portal passcode');
+  return {};
+}
+function adjust_(q, u) {
+  var a = need_('Ambassadors', q.id), n = Math.round(Number(q.points));
+  if (!a.code) fail_('This person is not an ambassador yet.');
+  if (!n || Math.abs(n) > 1000) fail_('Enter points between -1000 and 1000.');
+  add_('Points_Log', { at: stamp_(), ambId: a.id, source: 'Adjustment', ref: 'ADJ-' + ENV_.crypto.hex(4), points: n, by: u.email, note: text_(q.note, 200, 'A reason') });
+  return {};
+}
+
+/* ---------- Team: Unstop registrations ---------- */
+
+function compact_(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function distance_(a, b) {
+  var row = [], i, j;
+  for (j = 0; j <= b.length; j++) row[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    var diag = row[0]; row[0] = i;
+    for (j = 1; j <= b.length; j++) { var up = row[j]; row[j] = Math.min(up + 1, row[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1)); diag = up; }
+  }
+  return row[b.length];
+}
+/** Decides who, if anyone, a registration belongs to. Guesses are only suggested, never credited. */
+function judge_(r, ambs) {
+  r.ambId = r.flag = r.suggest = '';
+  var code = compact_(r.rawCode);
+  if (!code || /^(NA|NO|NONE|NIL|NULL|0)$/.test(code)) { r.status = 'No code'; return; }
+  r.status = 'Flagged';
+  var a = ambs.filter(function (x) { return compact_(x.code) === code || compact_(x.id) === code; })[0];
+  if (!a) {
+    var near = ambs.map(function (x) { return [distance_(code, compact_(x.code)), x.id]; }).sort(function (x, y) { return x[0] - y[0]; });
+    if (near.length && near[0][0] <= 2 && (near.length < 2 || near[1][0] > near[0][0])) r.suggest = near[0][1];
+    r.flag = 'Code not recognised'; return;
+  }
+  r.suggest = a.id;
+  if (!onRoll_(a)) { r.flag = 'Ambassador is not active'; return; }
+  if (hasEmail_(r, a.email) || r.phone === a.phone || (',' + r.memberPhones + ',').indexOf(',' + a.phone + ',') >= 0) { r.flag = 'Ambassador used their own code'; return; }
+  r.ambId = a.id; r.status = 'Credited'; r.suggest = '';
+}
+
+/** Takes the full export each time. Repeating an import changes nothing. */
+function importRegs_(q, u) {
+  var comp = text_(q.competition, 120, 'Competition name'), s = settings_(), list = q.rows;
+  if (!Array.isArray(list) || !list.length) fail_('That file has no rows.');
+  if (list.length > 10000) fail_('Import at most 10,000 rows at a time.');
+  var clip = function (v, n) { return String(v === undefined || v === null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); };
+  var groups = {}, order = [], skipped = 0;
+  list.forEach(function (raw) {
+    var p = { name: clip(raw.name, 100), email: clip(raw.email, 120).toLowerCase(), phone: phone_(raw.phone), college: clip(raw.college, 150), team: clip(raw.team, 100),
+      size: Math.min(20, parseInt(raw.size, 10) || 0), lead: /lead|captain/i.test(raw.role || ''), code: clip(raw.code, 60) };
+    if (p.email.indexOf('@') < 1) { skipped++; return; }
+    var k = p.team ? 't:' + p.team.toLowerCase() : 'e:' + p.email;
+    if (!groups[k]) { groups[k] = []; order.push(k); }
+    groups[k].push(p);
+  });
+  var ambs = T_('Ambassadors').rows.filter(function (a) { return a.code; });
+  var have = {}, seen = {}, res = { added: 0, updated: 0, duplicates: 0, skipped: skipped, credited: 0, flagged: 0, noCode: 0, missing: 0 };
+  T_('Registrations').rows.forEach(function (r) { have[r.key] = r; });
+  order.forEach(function (k) {
+    var g = groups[k], people = {}, lead = g.filter(function (p) { return p.lead; })[0] || g[0];
+    g.forEach(function (p) { people[p.email] = p; });
+    var emails = Object.keys(people), key = comp.toLowerCase() + '|' + lead.email;
+    res.duplicates += g.length - emails.length;
+    if (seen[key]) { res.duplicates++; return; }
+    seen[key] = 1;
+    var r = have[key], old = r && JSON.stringify(r);
+    if (!r) r = add_('Registrations', { key: key, competition: comp, importedAt: stamp_(), locked: '', attended: '', decidedBy: '' });
+    r.name = lead.name; r.email = lead.email; r.phone = lead.phone; r.college = lead.college; r.team = lead.team;
+    r.size = lead.team ? Math.max(emails.length, lead.size) : 1;
+    r.memberEmails = emails.join(','); r.memberPhones = emails.map(function (e) { return people[e].phone; }).filter(String).join(',');
+    r.rawCode = lead.code || (g.filter(function (p) { return p.code; })[0] || {}).code || '';
+    if (r.locked !== 'yes') judge_(r, ambs); // a person's decision always wins over the script
+    settleReg_(r, s, u.email);
+    if (!old) res.added++; else if (old !== JSON.stringify(r)) res.updated++;
+    res[r.status === 'Credited' ? 'credited' : r.status === 'Flagged' ? 'flagged' : 'noCode']++;
+  });
+  res.missing = T_('Registrations').rows.filter(function (r) { return r.competition.toLowerCase() === comp.toLowerCase() && !seen[r.key]; }).length;
+  return res;
+}
+function needReg_(key) { return find_('Registrations', function (r) { return r.key === key; }) || fail_('That registration no longer exists. Refresh the page.'); }
+
+/** action: credit (to ambId) | nocode (real registration, nobody credited) | void (fake or cancelled) */
+function resolve_(q, u) {
+  var r = needReg_(q.key);
+  if (q.action === 'credit') {
+    var a = need_('Ambassadors', q.ambId);
+    if (!onRoll_(a)) fail_('That ambassador is not active.');
+    r.ambId = a.id; r.status = 'Credited';
+  } else if (q.action === 'nocode' || q.action === 'void') {
+    r.ambId = ''; r.status = q.action === 'void' ? 'Void' : 'No code';
+  } else fail_('Unknown action.');
+  r.locked = 'yes'; r.decidedBy = u.email; r.flag = r.suggest = '';
+  settleReg_(r, settings_(), u.email);
+  return {};
+}
+function decideClaim_(q, u) {
+  var c = need_('Claims', q.id);
+  if (c.status !== 'Pending') fail_('This claim is already decided.');
+  c.by = u.email;
+  if (!q.accept) { c.reason = text_(q.reason, 200, 'A reason'); c.status = 'Rejected'; return {}; }
+  var r = needReg_(q.key), a = need_('Ambassadors', c.ambId);
+  if (!hasEmail_(r, c.email)) fail_('That registration has a different email.');
+  if (r.status !== 'No code' || compact_(r.rawCode)) fail_('That registration already has a code, so it can\'t be claimed.');
+  if (hasEmail_(r, a.email)) fail_("Ambassadors can't claim their own registration.");
+  c.status = 'Accepted';
+  return resolve_({ key: r.key, action: 'credit', ambId: a.id }, u);
+}
+function findRegs_(q) {
+  var t = text_(q.text, 100, 'A name, email or team').toLowerCase();
+  if (t.length < 3) fail_('Type at least 3 letters.');
+  return { regs: T_('Registrations').rows.filter(function (r) {
+    return r.status !== 'Void' && [r.name, r.memberEmails, r.team].join(' ').toLowerCase().indexOf(t) >= 0;
+  }).slice(0, 30).map(regView_) };
+}
+function attend_(q, u) {
+  var r = needReg_(q.key);
+  r.attended = q.on ? 'yes' : '';
+  settleReg_(r, settings_(), u.email);
+  return {};
+}
+
+/* ---------- Team: content and settings ---------- */
+
+function saveTask_(q) {
+  var types = ['STORY', 'REPOST', 'REEL', 'GROUP', 'PARTNER', 'CUSTOM'];
+  if (types.indexOf(q.type) < 0) fail_('Pick a task type.');
+  var t = q.id ? need_('Tasks', q.id) : null;
+  var v = { title: text_(q.title, 100, 'Title'), type: q.type, brief: text_(q.brief, 600), link: link_(q.link), opens: date_(q.opens), due: date_(q.due),
+    weekly: q.weekly ? 'yes' : '', points: q.type === 'CUSTOM' ? Math.max(0, Math.min(200, Math.round(Number(q.points)) || 0)) : '', active: q.active === false ? '' : 'yes' };
+  if (v.weekly && !v.due) fail_('A weekly task needs a due date.');
+  if (v.opens && v.due && v.opens > v.due) fail_('The task opens after it is due.');
+  if (v.type === 'CUSTOM' && !v.points) fail_('Set the points for this task.');
+  if (t && t.type !== v.type && T_('Submissions').rows.some(function (x) { return x.taskId === t.id; })) fail_("People have already submitted this task, so its type can't change. Make a new one.");
+  if (!t) t = add_('Tasks', { id: nextId_('Tasks', 'T') });
+  Object.keys(v).forEach(function (k) { t[k] = v[k]; });
+  return {};
+}
+function saveKit_(q) {
+  var v = { title: text_(q.title, 100, 'Title'), kind: text_(q.kind, 30, 'Kind'), url: link_(q.url), caption: text_(q.caption, 2200), active: q.active === false ? '' : 'yes' };
+  if (!v.url && !v.caption) fail_('Add a link or a caption.');
+  var k = q.id ? need_('Kit', q.id) : add_('Kit', { id: nextId_('Kit', 'K') });
+  Object.keys(v).forEach(function (c) { k[c] = v[c]; });
+  return {};
+}
+function notice_(q, u) { add_('Notices', { id: nextId_('Notices', 'N'), at: stamp_(), text: text_(q.text, 500, 'Message'), by: u.email }); return {}; }
+function saveSettings_(q) {
+  DEFAULTS.forEach(function (d) {
+    if (!q.values || !(d[0] in q.values)) return;
+    var v = q.values[d[0]], num = typeof d[1] === 'number';
+    if (num) { if (String(v).trim() === '' || !(Number(v) >= 0 && Number(v) <= 1e6)) fail_('"' + d[2] + '" must be a number, 0 or more.'); v = Number(v); }
+    else v = /_URL$/.test(d[0]) ? link_(v) : text_(v, 300);
+    var r = find_('Settings', function (x) { return x.key === d[0]; }) || add_('Settings', { key: d[0], about: d[2] });
+    r.value = String(v);
+  });
+  var s = settings_();
+  if (s.REEL_MIN > s.REEL_MAX) fail_('The lowest reel score is above the highest.');
+  return {};
+}
+function saveMember_(q, u) {
+  var mail = email_(q.email), m = find_('Team', function (t) { return t.email === mail; });
+  var role = q.role === 'Lead' ? 'Lead' : 'Reviewer', active = q.active === false ? '' : 'yes';
+  if (mail === u.email && (role !== 'Lead' || !active)) fail_("You can't remove your own lead access.");
+  if (!m) m = add_('Team', { email: mail });
+  m.name = text_(q.name, 80, 'Name'); m.role = role; m.active = active;
+  if (active && (!m.hash || q.newPass)) {
+    var pass = passcode_();
+    m.hash = hash_(mail, pass);
+    mail_(mail, 'Your Kaizen portal team login', 'Hi ' + m.name + ',\n\nYou can now sign in to the ambassador portal as a ' + role.toLowerCase() + '.\n\nEmail: ' + mail + '\nPasscode: ' + pass + '\n\n' + url_(), pass);
+  }
+  return {};
+}
+
+return { handle, monday_, stamp_ };
+})();
+// Made-up people for the preview. `p` is a portal, `shot(label)` returns a sample screenshot as a data URL.
+async function seedDemo(p, shot) {
+  p.env.passcode = 'KAIZEN27'; // one easy passcode, demo only
+  const DAY = 864e5, real = Date.now();
+  const back = d => { p.state.now = real - d * DAY; };
+  back(0);
+  const lead = await p.start();
+  const people = [['Riya Sen', 'Miranda House'], ['Dev Rao', 'Hansraj College'], ['Aman Gill', 'NSUT'], ['Sara Khan', 'Jamia Millia Islamia'], ['Ishaan Roy', 'IGDTUW'], ['Meher Bedi', 'Gargi College'], ['Kabir Jain', 'Ramjas College']];
+  const ambs = [];
+  for (const [i, [name, college]] of people.entries()) {
+    await p.clearLimits(); back(16);
+    await p.call('apply', { name, college, year: '2nd year', phone: '10000000' + (10 + i), email: `amb${i + 1}@example.com`, instagram: 'kaizen_demo_' + (i + 1), followers: 300 + i * 210, why: 'I run events for our society and know most of the first-years.' });
+    const r = await p.call('decide', { id: 'APP-1', accept: true }, lead);
+    back(0);
+    ambs.push({ ...r, token: await p.signIn(r.code, 'KAIZEN27') });
+  }
+  await p.call('saveMember', { name: 'Demo Reviewer', email: 'reviewer@example.com', role: 'Reviewer' }, lead);
+  const colleges = ['Miranda House', 'Hansraj College', 'Kirori Mal College', 'NSUT', 'Amity University', 'DTU', 'Gargi College'];
+  const rows = []; const weight = [0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 5];
+  for (let i = 0; i < 90; i++) {
+    if (i % 7 === 0) { back(13 - i / 7); await p.call('importRegs', { competition: 'Social Sawaal Quiz', rows: rows.length ? rows : [{ name: 'Student 0', email: 's0@example.org' }] }, lead); }
+    rows.push({ name: 'Student ' + i, email: `s${i}@example.org`, college: colleges[i % 7], code: i % 4 === 3 ? '' : ambs[weight[i * 5 % 13]].code });
+  }
+  back(0);
+  await p.call('importRegs', { competition: 'Social Sawaal Quiz', rows: [...rows, { name: 'Student 91', email: 's91@example.org', code: 'KZ-RYIA01' }, { name: 'Aman Gill', email: 'amb3@example.com', code: ambs[2].code }] }, lead);
+  const today = p.today(), mon = p.monday(today), sun = new Date(Date.parse(mon) + 6 * DAY).toISOString().slice(0, 10);
+  await p.call('saveTask', { title: 'Put up two posters', type: 'CUSTOM', points: 8, brief: 'Pin the Kaizen poster on two noticeboards and send a photo.', weekly: true, opens: mon, due: sun }, lead);
+  await p.call('saveTask', { title: 'Get one team to register', type: 'CUSTOM', points: 6, brief: 'Tell us the team name. Their registration points come on top.', weekly: true, opens: mon, due: sun }, lead);
+  await p.call('saveKit', { title: 'Invite caption', kind: 'Caption', caption: "Kaizen '27 is coming to IIT Delhi. Register on Unstop and enter {CODE}." }, lead);
+  await p.call('saveKit', { title: 'What to tell people', kind: 'Event list', caption: 'Social Sawaal Quiz and more. Anyone who registers should enter {CODE}.' }, lead);
+  await p.call('saveKit', { title: 'Story text', kind: 'Caption', caption: 'Quiz, MUN and more at Kaizen. Use my code {CODE} on Unstop!' }, lead);
+  await p.call('saveKit', { title: 'Message for college groups', kind: 'Caption', caption: "Hi all! Registrations for Kaizen '27, the social fest of NSS IIT Delhi, are open on Unstop. Please enter {CODE} when you sign up." }, lead);
+  await p.call('notice', { text: 'New weekly tasks are up. Finish both for the bonus.' }, lead);
+  back(3); await p.call('submit', { taskId: 'T3', link: 'https://www.instagram.com/reel/DEMO1/' }, ambs[1].token);
+  back(0); await p.call('submit', { taskId: 'T1', image: await shot('Story'), note: 'Posted at 6 pm.\nTagged @kaizen.iitd and added the Unstop link.' }, ambs[0].token); await p.call('submit', { taskId: 'T1', image: await shot('Story') }, ambs[3].token);
+  await p.call('submit', { taskId: 'T4', image: await shot('First-years 2026'), note: 'First-years 2026, 412 members' }, ambs[2].token);
+  await p.call('claim', { email: 's3@example.org', competition: 'Social Sawaal Quiz' }, ambs[4].token);
+  await p.call('apply', { name: 'Tara Bose', college: 'Kirori Mal College', year: '1st year', phone: '1000000099', email: 'tara@example.com', instagram: 'kaizen_demo_8', followers: 1240, why: 'I manage our NSS unit page and can reach every department group.' });
+  p.state.now = null; await p.clearLimits();
+}
+
+return (function browserPortal(core, seedDemo) {
+  // A quick stand-in for real hashing. Fine here because every account in the demo is public.
+  const mix = text => { let s = ''; for (let i = 0; i < 32; i++) { let h = 2166136261 ^ (i * 7919); for (let j = 0; j < text.length; j++) h = Math.imul(h ^ text.charCodeAt(j), 16777619); h ^= h >>> 15; s += (h & 255).toString(16).padStart(2, '0'); } return s; };
+  const random = n => crypto.getRandomValues(new Uint8Array(n));
+  let tables = { Tasks: TASKS }, rid = 100, queue = Promise.resolve(); const files = {}, state = { now: null };
+  const env = {
+    secret: 'demo', siteUrl: location.href, sendMail: null, leadEmail: 'lead@example.com', leadPass: 'KAIZEN27', now: () => state.now ?? Date.now(),
+    crypto: { random, hex: n => [...random(n)].map(b => b.toString(16).padStart(2, '0')).join(''), hmac: (s, k) => mix(k + '|' + s), sha256: b => mix(Array.from(b).join()) },
+    files: { async put(path, bytes, type) { let s = ''; for (const b of bytes) s += String.fromCharCode(b); files[path] = 'data:' + type + ';base64,' + btoa(s); }, async get(path) { return files[path]; } },
+    store: { transact: (write, work) => queue = queue.catch(() => {}).then(async () => {
+      for (const c of await work(tables)) {
+        const rows = tables[c.table] = tables[c.table] || [];
+        c.update.forEach(u => { rows[rows.findIndex(r => r.rid === u.rid)] = u; });
+        c.insert.forEach(n => rows.push({ ...n, rid: ++rid }));
+      }
+    }) }
+  };
+  const call = async (fn, args, token) => { const r = await core.handle({ fn, args, token }, env); if (!r.ok) throw new Error(r.error); return r.data; };
+  const p = {
+    env, state, call, monday: core.monday_, today: () => core.stamp_(env.now()).slice(0, 10), async clearLimits() { tables.Limits = []; },
+    async signIn(login, pass) { await p.clearLimits(); return (await call('login', { login, pass })).token; }, start: () => p.signIn('lead@example.com', 'KAIZEN27')
+  };
+  const ready = seedDemo(p, label => {
+    const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d');
+    g.fillStyle = '#ffc263'; g.fillRect(0, 0, 540, 960); g.fillStyle = '#2a1c14'; g.font = '700 54px sans-serif'; g.fillText('Sample', 50, 420); g.fillText('screenshot', 50, 490); g.font = '34px sans-serif'; g.fillText(label, 50, 560);
+    return c.toDataURL('image/png');
+  });
+  p.send = async req => { await ready; return JSON.stringify(await core.handle(req, env)); };
+  return p;
+})(core, seedDemo);
+})();
+try { delete localStorage.kz27; } catch {}
+</script>
+<header><div class="in" id="top"><span class="logo"><img src="/a/logo.webp" width="95" height="44" alt="Kaizen '27">Ambassadors</span></div></header>
+<main id="app"><p class="hp" role="status">Loading the portal</p><section class="wash band" aria-hidden="true"><div class="in stackv gap"><div class="sk" style="height:52px;width:min(100%,460px)"></div><div class="stats"><div class="sk" style="height:76px"></div><div class="sk" style="height:76px"></div><div class="sk" style="height:76px"></div></div></div></section><section class="band" aria-hidden="true"><div class="in two"><div class="sk" style="height:230px"></div><div class="sk" style="height:230px"></div></div></section></main>
+<dialog id="dlg"></dialog>
+<div id="menu" popover aria-label="Ambassador actions"></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- Helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+class Raw { constructor(s) { this.s = s; } }
+const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const put = v => v instanceof Raw ? v.s : Array.isArray(v) ? v.map(put).join('') : v === null || v === undefined || v === false ? '' : esc(v);
+/* Every value dropped into h`` is escaped, unless it is itself made with h``. */
+const h = (t, ...v) => new Raw(t.reduce((a, s, i) => a + s + (i < v.length ? put(v[i]) : ''), ''));
+const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
+const ext = (u, label, cls = '') => safeUrl(u) ? h`<a class="${cls}" href="${u}" target="_blank" rel="noopener">${label}</a>` : '';
+const n1 = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's');
+const fmt = n => Number(n || 0).toLocaleString('en-IN');
+const day = d => d ? new Date(d.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '';
+const store = { get() { try { return localStorage.kz27 || ''; } catch { return this.v || ''; } }, set(v) { this.v = v; try { v ? localStorage.kz27 = v : delete localStorage.kz27; } catch {} } };
+let toastT; const toast = m => { $('#toast').textContent = m; clearTimeout(toastT); toastT = setTimeout(() => $('#toast').textContent = '', 4500); };
+
+const upload = (req, up) => new Promise((ok, no) => {
+  const x = new XMLHttpRequest(); x.open('POST', '/api'); x.setRequestHeader('Content-Type', 'application/json');
+  x.upload.onprogress = e => { if (e.lengthComputable) up(e.loaded / e.total); }; x.onload = () => ok(x.responseText); x.onerror = x.onabort = no; x.send(JSON.stringify(req));
+});
+const send = req => window.DEMO ? DEMO.send(req) : going && going.bar ? upload(req, k => progress(.06 + .84 * k)) : fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) }).then(r => r.text());
+async function call(fn, args = {}) {
+  document.body.classList.add('busy');
+  try {
+    let text;
+    try { text = await send({ fn, args, token: store.get() }); } catch { throw new Error("Couldn't reach the portal. Check your connection and try again."); }
+    let r; try { r = JSON.parse(text); } catch { throw new Error('The portal is busy or restarting. Try again in a minute.'); }
+    if (r.ok) return r.data;
+    if (r.login && store.get()) { store.set(''); go('login'); }
+    throw new Error(r.error);
+  } finally { document.body.classList.remove('busy'); }
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement('textarea'); t.value = text; ($('#dlg').open ? $('#dlg') : document.body).append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast('Copied');
+}
+function modal(body) { $('#dlg').innerHTML = put(h`${body}`); ticks($('#dlg')); if (!$('#dlg').open) { $('#dlg').showModal(); growFrom($('#dlg'), pressed); } }
+const closer = h`<button type="button" class="btn alt" data-do="close">Cancel</button>`;
+const opts = (list, on) => list.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return h`<option value="${v}" ${v === on ? new Raw('selected') : ''}>${l}</option>`; });
+const table = (heads, rows, cls = 'stack') => h`<div class="scroll"><table class="${cls}"><thead><tr>${heads.map(x => h`<th class="${x[0] === '#' ? 'num' : ''}">${x.replace('#', '')}</th>`)}</tr></thead><tbody>${rows.map(r => h`<tr class="${r.me ? 'me' : ''}">${(r.cells || r).map((c, i) => h`<td data-l="${heads[i].replace('#', '')}" class="${heads[i][0] === '#' ? 'num' : ''}">${c}</td>`)}</tr>`)}</tbody></table></div>`;
+const STATUS = { Approved: 'ok', Accepted: 'ok', Active: 'ok', Rejected: 'bad', Warned: 'bad', Removed: 'bad' };
+const tag = s => h`<span class="tag ${STATUS[s] || 'sun'}">${s}</span>`;
+
+/* ---------- Motion ---------- */
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const SKELETON = $('#app').innerHTML;
+const NUM = /^([+-]?)([\d,]+)$/;
+const numbers = () => [...document.querySelectorAll('main .stats b, main [data-n]')].map(el => [el, NUM.exec(el.textContent.trim())]).filter(x => x[1]).map(([el, m]) => [el, m[1], Number(m[2].replaceAll(',', ''))]);
+function countUp([el, sign, to], from) {
+  if (from === to || calm() || document.hidden) return;
+  const end = sign + fmt(to), t0 = performance.now(); let live = true;
+  const step = t => { if (!live) return; const k = Math.min(1, Math.max(0, (t - t0) / 800)), e = 1 - (1 - k) ** 3; el.textContent = k < 1 ? sign + fmt(Math.round(from + (to - from) * e)) : end; if (k < 1) requestAnimationFrame(step); };
+  step(t0); requestAnimationFrame(step);
+  setTimeout(() => { live = false; el.textContent = end; }, 950); // always lands on the real number
+}
+let tabAt = null;
+function slideTab() {
+  const nav = $('nav'), on = $('[aria-current=page]', nav); if (!on) { tabAt = null; return; }
+  const bar = document.createElement('i'), now = { x: on.offsetLeft, w: on.offsetWidth };
+  bar.className = 'slide'; bar.style.width = now.w + 'px'; bar.style.transform = `translateX(${now.x}px)`; nav.append(bar);
+  if (on.offsetLeft < nav.scrollLeft || on.offsetLeft + on.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = on.offsetLeft - 40;
+  if (tabAt && !calm() && (tabAt.x !== now.x || tabAt.w !== now.w)) bar.animate([{ transform: `translateX(${tabAt.x}px)`, width: tabAt.w + 'px' }, { transform: `translateX(${now.x}px)`, width: now.w + 'px' }], { duration: 320, easing: 'cubic-bezier(.3,1.2,.5,1)' });
+  tabAt = now;
+}
+let seer = null, barEye = null;
+/* Only things below the fold start hidden, so nothing on the first screen waits. */
+function reveal() {
+  if (seer) seer.disconnect(); if (calm() || !window.IntersectionObserver) return;
+  seer = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('seen'); seer.unobserve(x.target); } }));
+  document.querySelectorAll('main .in > *, main .steps li, main .item').forEach(el => {
+    if (el.closest('.book') || el.getBoundingClientRect().top < innerHeight || el.parentElement.closest('.rv')) return;
+    el.classList.add('rv'); seer.observe(el);
+  });
+}
+/* The bottom bar shows only while the page's own button is out of sight. */
+function bookBar() {
+  if (barEye) barEye.disconnect(); const bar = $('.book'); if (!bar || !window.IntersectionObserver) return;
+  const seen = new Set(); barEye = new IntersectionObserver(list => { list.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)); bar.classList.toggle('on', !seen.size); });
+  document.querySelectorAll('[data-anchor]').forEach(el => barEye.observe(el));
+}
+function fly(from, sel, text) {
+  const to = $(sel); if (!to || calm() || !from.width) return;
+  const b = to.getBoundingClientRect(), chip = document.createElement('div'); chip.className = 'fly'; chip.textContent = text; document.body.append(chip);
+  const x0 = from.left + from.width / 2 - chip.offsetWidth / 2, y0 = from.top, x1 = Math.max(0, Math.min(innerWidth - 40, b.left + b.width / 2 - chip.offsetWidth / 2)), y1 = Math.max(0, b.top);
+  const at = (x, y, s, o) => ({ transform: `translate(${x}px,${y}px) scale(${s})`, opacity: o });
+  chip.animate([at(x0, y0, 1, 1), at(x0 + (x1 - x0) * .35, Math.max(8, Math.min(y0, y1) - 40 + Math.abs(y0 - y1) * .3), 1.1, 1), at(x1, y1, .35, .5)], { duration: 750, easing: 'cubic-bezier(.4,0,.5,1)' }).finished.finally(() => { chip.remove(); to.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], 260); });
+}
+/* Send > Sending > Sent, on the button itself. */
+const VERBS = { Send: ['Sending', 'Sent'], Save: ['Saving', 'Saved'], Post: ['Posting', 'Posted'], Import: ['Importing', 'Imported'], Add: ['Adding', 'Added'], Reject: ['Rejecting', 'Rejected'], Set: ['Saving', 'Saved'], Sign: ['Signing in'], Find: ['Finding'] };
+let going = null;
+const progress = p => { if (going && going.bar) going.btn.style.setProperty('--p', p); };
+function startSend(btn, bar) { const v = VERBS[btn.textContent.trim().split(' ')[0]]; going = { btn, v, bar, was: btn.textContent }; if (!v) return; btn.style.minWidth = btn.offsetWidth + 'px'; btn.textContent = v[0]; btn.classList.add(bar ? 'load' : 'going'); if (bar) { btn.offsetWidth; progress(.06); } }
+async function sent() { if (!going || !going.v || !going.v[1]) return; const { btn, v } = going; if (going.bar) { progress(1); going.bar = false; await wait(calm() ? 0 : 300); } btn.classList.remove('going', 'load'); btn.classList.add('sent'); btn.textContent = v[1]; await wait(650); }
+function endSend(g) { if (g.v) { g.btn.classList.remove('going', 'sent', 'load'); g.btn.style.removeProperty('--p'); g.btn.textContent = g.was; g.btn.style.minWidth = ''; } }
+/* Ticks a field the moment it is filled in properly. */
+const GOOD = { email: v => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v), phone: v => v.replace(/\D/g, '').length >= 10, instagram: v => /^@?[a-z0-9._]{1,30}$/i.test(v) || /instagram\.com\/[a-z0-9._]+/i.test(v), link: v => /^https:\/\/\S+\.\S+/.test(v), name: v => v.length > 1, why: v => v.length > 9 };
+function tick(el) { const l = el.closest('.tick'); if (l) { const v = el.value.trim(); l.classList.toggle('good', !!v && (GOOD[el.name] ? GOOD[el.name](v) : el.checkValidity())); } }
+const ticks = root => root.querySelectorAll('form[data-form=apply] label, form[data-form=claim] label, form[data-form=submit] label').forEach(l => l.classList.add('tick'));
+/* The shimmer fades into the real thing instead of blinking out. */
+function handoff(box, html) {
+  if (calm() || !box) return;
+  const o = document.createElement('div'); o.className = 'hand'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = html; box.append(o);
+  o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' }); setTimeout(() => o.remove(), 440);
+}
+/* Menus and dialogs open out of whatever was pressed. */
+let pressed = null;
+function growFrom(el, from) {
+  if (!from || !from.width || calm()) return;
+  const b = el.getBoundingClientRect(); el.style.transformOrigin = `${from.left + from.width / 2 - b.left}px ${from.top + from.height / 2 - b.top}px`;
+  el.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.9,.3,1.1)' });
+}
+let menuFor = null, menuShut = 0, menuAt = 0;
+function menu(btn, body) {
+  const m = $('#menu'); if (menuFor === btn && performance.now() - menuShut < 400) { menuFor = null; return; }
+  menuFor = btn; menuAt = scrollY; m.innerHTML = put(body); m.showPopover();
+  const b = btn.getBoundingClientRect(), w = m.offsetWidth, t = m.offsetHeight, up = b.bottom + t + 12 > innerHeight && b.top > t + 12;
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.right - w)) + 'px'; m.style.top = Math.max(8, Math.min(innerHeight - t - 8, up ? b.top - t - 6 : b.bottom + 6)) + 'px';
+  growFrom(m, b); m.firstElementChild.focus({ preventScroll: true });
+}
+const shutMenu = () => { if ($('#menu').matches(':popover-open')) $('#menu').hidePopover(); };
+$('#menu').addEventListener('toggle', e => { if (e.newState === 'closed') menuShut = performance.now(); });
+$('#menu').addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = [...$('#menu').children]; l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); });
+addEventListener('scroll', () => { if (Math.abs(scrollY - menuAt) > 30) shutMenu(); }, { passive: true });
+/* Things that are hard to undo need a press held for 0.9 seconds. Screen readers, which can't hold, get a question instead. */
+let holding = null, lastPress = 0, keyDone = false;
+function hold(b) {
+  if (holding || b.disabled) return; lastPress = performance.now(); b.classList.add('held');
+  holding = { b, t: setTimeout(() => { b.classList.remove('held'); holding = null; run(b); }, 900) };
+}
+function letGo(tell) { if (!holding) return; clearTimeout(holding.t); holding.b.classList.remove('held'); holding = null; lastPress = performance.now(); if (tell) toast('Keep holding the button to confirm'); }
+const holder = e => e.target.closest && e.target.closest('[data-hold]');
+document.addEventListener('pointerdown', e => { const b = holder(e); if (b && e.button === 0) hold(b); });
+document.addEventListener('pointerup', () => { lastPress = performance.now(); letGo(true); }); document.addEventListener('pointercancel', () => letGo());
+document.addEventListener('pointerout', e => { if (holding && e.pointerType === 'mouse' && holder(e) === holding.b && !holding.b.contains(e.relatedTarget)) letGo(); });
+document.addEventListener('contextmenu', e => { if (holder(e)) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return; if (keyDone) return e.preventDefault();
+  const b = holder(e); if (!b) return; e.preventDefault(); if (!e.repeat) { hold(b); keyDone = true; }
+}, true);
+document.addEventListener('keyup', e => { if (e.key !== 'Enter' && e.key !== ' ') return; if (keyDone) e.preventDefault(); keyDone = false; letGo(true); }, true);
+addEventListener('blur', () => { keyDone = false; letGo(); });
+/* Main buttons lean toward a mouse that comes close. */
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || calm()) return;
+  document.querySelectorAll('.main .btn, footer .btn').forEach(b => {
+    const r = b.getBoundingClientRect(), [x = 0, y = 0] = getComputedStyle(b).translate.split(' ').map(v => parseFloat(v) || 0), dx = e.clientX - (r.left + r.width / 2 - x), dy = e.clientY - (r.top + r.height / 2 - y);
+    b.style.translate = Math.abs(dx) < r.width / 2 + 34 && Math.abs(dy) < r.height / 2 + 34 ? `${(dx * .14).toFixed(1)}px ${(dy * .3).toFixed(1)}px` : '';
+  });
+}, { passive: true });
+/* Filter pills. The list stays put, so half-typed scores are kept. */
+const WHAT = { STORY: 'Story', REPOST: 'Repost', REEL: 'Original reel', GROUP: 'Group share', PARTNER: 'Partner', CUSTOM: 'Custom' };
+const picked = { review: 'All', kit: 'All' };
+function pills(name, kinds) {
+  const all = [...new Set(kinds)]; if (!all.includes(picked[name])) picked[name] = 'All'; if (all.length < 2) return '';
+  return h`<div class="pills" role="group" aria-label="Show only" data-pills="${name}"><i></i>${['All', ...all].map(k => h`<button data-pick="${k}" aria-pressed="${k === picked[name]}">${k} (${k === 'All' ? kinds.length : kinds.filter(x => x === k).length})</button>`)}</div>`;
+}
+function setPills(glide) {
+  const box = $('.pills'); if (!box) return; const now = picked[box.dataset.pills], dot = $('i', box); let on;
+  box.querySelectorAll('button').forEach(b => { const me = b.dataset.pick === now; b.setAttribute('aria-pressed', me); if (me) on = b; });
+  if (!glide) dot.style.transition = 'none'; dot.style.width = on.offsetWidth + 'px'; dot.style.transform = `translateX(${on.offsetLeft}px)`; if (!glide) { dot.offsetWidth; dot.style.transition = ''; }
+  if (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollTo({ left: on.offsetLeft - 40, behavior: glide && !calm() ? 'smooth' : 'auto' });
+  document.querySelectorAll('main [data-kind]').forEach(el => { el.hidden = now !== 'All' && el.dataset.kind !== now; });
+}
+const refit = () => { setPills(); const old = $('nav .slide'); if (old) { old.remove(); tabAt = null; slideTab(); } };
+addEventListener('resize', refit); document.fonts.ready.then(refit);
+let liked = []; try { liked = JSON.parse(localStorage.kz27liked || '[]'); } catch {}
+
+/* ---------- State and navigation ---------- */
+let view = 'home', pub = null, me = null, tm = null, imp = null, found = null, ambQ = '';
+const NAV = {
+  '': [['home', 'About'], ['board', 'Leaderboard'], ['apply', 'Apply'], ['login', 'Sign in']],
+  a: [['mine', 'My score'], ['tasks', 'Tasks'], ['kit', 'Kit'], ['board', 'Leaderboard']],
+  t: [['overview', 'Overview'], ['review', 'Review'], ['checkin', 'Check-in']],
+  l: [['overview', 'Overview'], ['review', 'Review'], ['regs', 'Registrations'], ['people', 'Ambassadors'], ['checkin', 'Check-in'], ['content', 'Tasks and kit'], ['settings', 'Settings']]
+};
+const kind = () => store.get().split('|')[0];
+async function load() {
+  const k = kind();
+  if (k === 'a') me = await call('me'); else if (k === 't') tm = await call('team'); else pub = await call('home');
+}
+function go(v) { view = v; draw(); scrollTo(0, 0); reveal(); }
+let drawn = '';
+function draw() {
+  document.querySelectorAll('[data-as]').forEach(b => b.setAttribute('aria-pressed', kind() === (b.dataset.as.includes('@') ? 't' : 'a')));
+  const k = kind(), lead = tm && tm.user.role === 'Lead';
+  const nav = NAV[k === 't' ? (lead ? 'l' : 't') : k] || NAV[''];
+  const count = v => k !== 't' || !tm ? '' : v === 'review' ? tm.queue.length : !lead ? '' : v === 'regs' ? tm.flags.length + tm.claims.length : v === 'people' ? tm.ambs.filter(a => a.status === 'Applied').length : '';
+  const fest = (me || tm || pub || {}).rules;
+  $('#top').innerHTML = put(h`<button class="logo" data-go="${nav[0][0]}"><img src="/a/logo.webp" width="95" height="44" alt="${fest ? fest.FEST_NAME : 'Kaizen'} ambassadors">${k === 't' ? '' : 'Ambassadors'}</button>
+    <nav aria-label="Sections">${nav.map(([v, l]) => h`<button data-go="${v}" ${v === view ? new Raw('aria-current="page"') : ''}>${l}${count(v) ? ` (${count(v)})` : ''}</button>`)}</nav>
+    ${k ? h`<button class="txt" style="color:var(--cream)" data-do="signout">Sign out</button>` : ''}`);
+  const old = drawn === view ? numbers().map(x => x[2]) : null, page = VIEWS[view];
+  if (!page) return;
+  $('#app').innerHTML = put(page());
+  drawn = view; slideTab(); setPills(); bookBar(); ticks($('#app'));
+  numbers().forEach((x, i) => countUp(x, old ? old[i] ?? x[2] : 0));
+}
+const failed = x => { drawn = ''; $('#app').innerHTML = put(h`<div class="in band stackv"><h1>The portal didn't load</h1><p>${x.message} Reload the page to try again.</p></div>`); };
+/* Shows the shimmer while the first data for a side arrives. */
+async function openSide(v) { $('#app').innerHTML = SKELETON; try { await load(); } catch (x) { return failed(x); } go(v); handoff($('#app'), SKELETON); }
+async function refresh(msg) { await load(); draw(); if (msg) toast(msg); }
+
+/* ---------- Shared pieces ---------- */
+const flyer = (code, body, art) => h`<div class="flyer">${art || ''}<div class="top">${body}</div><div class="tabs" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => h`<span class="${i === 2 || i === 6 ? 'gone' : i === 4 ? 'bent' : ''}">${code}</span>`)}</div></div>`;
+const move = m => m > 0 ? h`<span style="color:var(--ok)">up ${m}</span>` : m < 0 ? h`<span class="mute">down ${-m}</span>` : '';
+const boardTable = b => b.length ? table(['Rank', 'Ambassador', '#Registered', '#Points', '#This week'], b.map(a => ({ me: a.me, cells: [a.rank, h`<b>${a.name}</b>${a.me ? ' (you)' : ''}<br><span class="mute small">${a.college}</span>`, fmt(a.regs), h`<b>${fmt(a.points)}</b>`, move(a.move)] })), '')
+  : h`<p class="quiet">The board fills up once the first ambassadors are selected.</p>`;
+const pointRows = r => [
+  ['Someone registers on Unstop with your code', '+' + r.REG], ['Each extra member in a team you referred', '+' + r.TEAM_EXTRA], ['A registration you referred shows up at the fest', '+' + r.ATTEND],
+  [`Instagram story tagging @kaizen.iitd (${r.STORY_CAP} a day)`, '+' + r.STORY], [`Repost a Kaizen post or reel (${r.REPOST_CAP} a week)`, '+' + r.REPOST], [`Your own original reel (${r.REEL_CAP} a week)`, `+${r.REEL_MIN} to ${r.REEL_MAX}`],
+  [`Share in a college group (${r.GROUP_CAP} a week)`, '+' + r.GROUP], ['Bring in a society or NSS unit', '+' + r.PARTNER], ["Finish all of a week's tasks", '+' + r.WEEK_BONUS]];
+const pointsTable = r => h`<table class="pts"><tbody>${pointRows(r).map(([a, b]) => h`<tr><td>${a}</td><td>${b}</td></tr>`)}</tbody></table>`;
+const rewards = r => h`<div class="stats"><div><b>${r.CERT_MIN}+</b>points earns a certificate</div><div><b>Top ${r.TOP_N}</b>get a certificate of excellence and a recommendation letter</div><div><b>Top 3</b>win prizes</div></div>`;
+
+/* ---------- Pages ---------- */
+function ambList() {
+  const rows = tm.ambs.filter(a => a.code && (a.name + a.college + a.code + a.email).toLowerCase().includes(ambQ.trim().toLowerCase()));
+  return rows.length ? table(['Rank', 'Ambassador', 'Code', '#Registrations', '#Attended', '#Points', 'Status', ''], rows.sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9)).map(a => [a.rank, h`<span><b>${a.name}</b><br><span class="mute small">${a.college}</span></span>`, a.code, a.regs, a.attended, h`<b>${fmt(a.points)}</b>`, tag(a.status), h`<button class="btn s alt" aria-haspopup="true" data-do="manage" data-id="${a.id}">Manage</button>`])) : h`<p class="quiet">${ambQ ? 'Nobody matches that search.' : 'Nobody has been selected yet.'}</p>`;
+}
+const VIEWS = {
+  home() {
+    const r = pub.rules, open = r.APPLY_OPEN === 'yes';
+    return h`<section class="main sky band home-hero"><div class="in two" style="align-items:center"><div class="stackv gap">
+        <h1>Put ${r.FEST_NAME} on your campus wall</h1>
+        <p style="font-size:19px">Be the Kaizen contact at your college. Share your code, bring people to the annual social fest of NSS IIT Delhi, and climb the board.</p>
+        ${r.FEST_DATES ? h`<p><b>${r.FEST_DATES}</b></p>` : ''}
+        <div class="row" data-anchor>${open ? h`<button class="btn sun" data-go="apply">Apply to be an ambassador</button>` : h`<b>Applications are closed.</b>`}<button class="txt" data-go="login">I'm already selected</button></div></div>
+        ${flyer('KZ-YOU27', h`<div class="big">Your code here</div><p>Every ambassador gets one. When someone enters it on Unstop, you score.</p>`, h`<img class="kai" src="/a/kai.webp" width="440" height="351" alt="">`)}</div></section>
+      <section class="band"><div class="in stackv gap"><h2>How it works</h2><ol class="steps">
+        <li><h3>Apply</h3><p>Tell us your college and why you're a good fit. It takes two minutes.</p></li>
+        <li><h3>Get your code</h3><p>If you're selected, we send your referral code and passcode.</p></li>
+        <li><h3>Spread the word</h3><p>Use the ready-made posters, reels and captions. New tasks come out every Monday.</p></li>
+        <li><h3>Watch your score</h3><p>Points appear after the daily Unstop import and once your proof is approved.</p></li></ol></div></section>
+      <section class="wash band"><div class="in two"><div class="stackv"><h2>What earns points</h2>${pointsTable(r)}</div><div class="stackv gap"><h2>What you get</h2>${rewards(r)}<h2>Leading now</h2>
+        ${pub.board.length ? table(['Rank', 'Ambassador', '#Points'], pub.board.slice(0, 5).map(a => [a.rank, h`<b>${a.name}</b><br><span class="mute small">${a.college}</span>`, fmt(a.points)]), '') : h`<p>Nobody yet. First place is open.</p>`}</div></div></section>
+      <footer class="dark" data-anchor><div class="in band row between"><p>Run by NSS IIT Delhi. Follow ${ext('https://www.instagram.com/kaizen.iitd/', '@kaizen.iitd', 'foot')}${r.CONTACT ? h`<br>${r.CONTACT}` : ''}</p>${open ? h`<button class="btn sun" data-go="apply">Apply</button>` : ''}</div></footer>
+      ${open ? h`<div class="book"><div class="in"><b>Be your college's Kaizen ambassador</b><button class="btn sun" data-go="apply">Apply</button></div></div>` : ''}`;
+  },
+  board() { return h`<section class="band"><div class="in stackv gap"><div class="stackv"><h1>Leaderboard</h1><p class="mute">Ties go to whoever's referrals actually turned up. "This week" compares with the final board last Sunday.</p></div>${boardTable((me || pub).board)}</div></section>`; },
+  apply() {
+    if (pub.rules.APPLY_OPEN !== 'yes') return h`<section class="band"><div class="in stackv"><h1>Applications are closed</h1><p>Follow @kaizen.iitd for the next call.</p></div></section>`;
+    return h`<section class="band"><div class="in stackv gap" style="max-width:820px"><div class="stackv"><h1>Apply</h1><p class="mute">This is a demo form. Nobody receives it, so please don't enter real details.</p></div>
+      <form data-form="apply" class="form"><label>Full name<input name="name" required maxlength="80" autocomplete="name"></label><label>College<input name="college" required maxlength="120" autocomplete="organization"></label>
+      <label>Year of study<select name="year" required>${opts([['', 'Choose'], '1st year', '2nd year', '3rd year', '4th year', '5th year', 'Postgraduate'])}</select></label><label>Phone (WhatsApp)<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label><label>Instagram handle<input name="instagram" required maxlength="60" placeholder="@yourhandle"></label>
+      <label>Instagram followers<input name="followers" type="number" min="0" required></label><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="all">Why are you a good fit?<textarea name="why" required maxlength="600"></textarea></label><p class="err all" role="alert"></p><div class="all"><button class="btn sun">Send application</button></div></form></div></section>`;
+  },
+  login() {
+    return h`<section class="band"><div class="in stackv gap" style="max-width:520px"><h1>Sign in</h1><form data-form="login" class="stackv"><fieldset class="pick"><legend>I'm signing in as</legend><div class="seg"><label><input type="radio" name="side" value="a" checked>Ambassador</label><label><input type="radio" name="side" value="t">Admin</label></div></fieldset><label><span id="who">Your code or email</span><input name="login" required autocomplete="username"></label>
+      <label>Passcode<input name="pass" type="password" required autocomplete="current-password"></label><p class="err" role="alert"></p><div class="row"><button class="btn">Sign in</button><button type="button" class="txt" data-do="forgot">Forgot your passcode?</button></div></form></div></section>`;
+  },
+
+  /* Ambassador */
+  mine() {
+    const m = me.me, r = me.rules, src = Object.entries(me.bySource).filter(x => x[1]);
+    const goal = m.points < r.CERT_MIN ? [r.CERT_MIN, 'your certificate'] : m.rank > r.TOP_N ? [me.tenth + 1, `the top ${r.TOP_N}`] : null;
+    const share = `I'm a Campus Ambassador for ${r.FEST_NAME}, the annual social fest of NSS IIT Delhi! Register on Unstop and enter my code ${m.code} in the form.${r.UNSTOP_URL ? '\n' + r.UNSTOP_URL : ''}`;
+    return h`<section class="main sky band"><div class="in two" style="align-items:center"><div class="stackv gap"><h1>${m.points ? `You're ${ordinal(m.rank)} of ${m.of}` : `Welcome, ${m.name.split(' ')[0]}`}</h1>
+        <div class="stats"><div><b>${fmt(m.points)}</b>points</div><div><b>${fmt(m.regs)}</b>registrations</div><div><b>${m.week > 0 ? '+' : ''}${fmt(m.week)}</b>points this week</div></div>
+        ${goal ? h`<div class="stackv" style="gap:6px"><span>${n1(Math.max(1, goal[0] - m.points), 'point')} to ${goal[1]}</span><div class="bar"><i style="width:${Math.max(2, Math.min(100, m.points / goal[0] * 100))}%"></i></div></div>` : h`<p><b>You're in the running for a recommendation letter. Hold your spot.</b></p>`}
+        ${m.status === 'Warned' ? h`<p><b>The team has put a warning on your account. Message your lead.</b></p>` : ''}</div>
+      <div class="stackv">${flyer(m.code, h`<span>Your referral code</span><div class="big">${m.code}</div>`)}<div class="row" data-anchor style="justify-content:center;padding-top:14px"><button class="btn sun" data-copy="${share}">Copy invite</button>${ext('https://wa.me/?text=' + encodeURIComponent(share), 'Share on WhatsApp', 'btn')}</div></div></div></section>
+      ${me.notices.length ? h`<section class="wash"><div class="in band stackv"><h2>From the team</h2>${me.notices.slice(0, 3).map(n => h`<p><b>${day(n.at)}:</b> ${n.text}</p>`)}${ext(me.whatsapp, 'Open the WhatsApp community')}</div></section>` : me.whatsapp ? h`<section class="wash"><div class="in" style="padding-block:18px">${ext(me.whatsapp, 'Open the WhatsApp community')}</div></section>` : ''}
+      <section class="band"><div class="in two"><div class="stackv"><h2>Where your points came from</h2>${src.length ? table(['Source', '#Points'], src.map(([k, v]) => [k === 'Task' ? 'Tasks' : k, fmt(v)]), '') : h`<p class="quiet">Nothing yet. Share your code or finish a task to get started.</p>`}
+        ${Object.keys(me.comps).length ? h`<h3>Registrations by competition</h3>${table(['Competition', '#Registrations'], Object.entries(me.comps).map(([k, v]) => [k, v]), '')}` : ''}</div>
+      <div class="stackv"><h2>Your submissions</h2>${me.subs.length ? h`<div>${me.subs.slice(0, 12).map(x => h`<div class="item"><div class="row between"><b>${x.title}</b>${tag(x.status)}</div><span class="mute small">${day(x.at)}${x.status === 'Approved' ? `, ${x.points} points` : ''}</span>${x.reason ? h`<p>${x.reason}</p>` : ''}</div>`)}</div>` : h`<p class="quiet">Proof you send shows up here with its result.</p>`}</div></div></section>
+      <section class="wash band pad"><div class="in two"><div class="stackv"><h2>Someone forgot your code?</h2><p>Send us the email they registered with. We can credit you only if they left the code field empty.</p></div><div class="stackv"><form data-form="claim" class="form"><label>Their email<input name="email" type="email" required></label><label>Competition<input name="competition" required maxlength="120"></label><p class="err all" role="alert"></p><div class="all"><button class="btn">Send claim</button></div></form>
+        ${me.claims.map(c => h`<div class="row between"><span>${c.email}, ${c.competition}${c.reason ? `: ${c.reason}` : ''}</span>${tag(c.status)}</div>`)}</div></div></section>
+      <div class="book"><div class="in"><span>Your code <b>${m.code}</b></span><button class="btn sun" data-copy="${share}">Copy invite</button></div></div>`;
+  },
+  tasks() {
+    const r = me.rules, worth = t => t.type === 'CUSTOM' ? t.points : t.type === 'REEL' ? `${r.REEL_MIN} to ${r.REEL_MAX}` : r[t.type];
+    const list = ts => h`<div>${ts.map(t => h`<div class="item"><div class="row between"><h3>${t.title}</h3><b>${worth(t)} points</b></div><p>${t.brief} ${ext(t.link, 'Open link')}</p>
+      <div class="row between"><span class="mute small">${[t.due && 'Due ' + day(t.due), t.left !== null && (t.type === 'CUSTOM' ? (t.left ? '' : 'Sent') : `${t.left} left ${t.per === 'day' ? 'today' : 'this week'}`)].filter(Boolean).join(', ')}</span><button class="btn s" data-do="proof" data-id="${t.id}" ${t.left === 0 ? new Raw('disabled') : ''}>${t.left === 0 ? 'Done' : 'Send proof'}</button></div></div>`)}</div>`;
+    const wk = me.tasks.filter(t => t.weekly), rest = me.tasks.filter(t => !t.weekly);
+    return h`<section class="band"><div class="in stackv gap"><h1>Tasks</h1><div class="two"><div class="stackv"><h2>This week</h2>${wk.length ? h`<p>${n1(wk.filter(t => t.done).length, 'task')} sent out of ${wk.length}. Get them all approved for ${r.WEEK_BONUS} extra points.</p>${list(wk)}` : h`<p class="quiet">No weekly tasks are open. New ones come out on Monday.</p>`}</div>
+      <div class="stackv"><h2>Any time</h2>${rest.length ? list(rest) : h`<p class="quiet">Nothing open right now.</p>`}</div></div></div></section>`;
+  },
+  kit() {
+    return h`<section class="band"><div class="in stackv gap"><h1>Kit</h1>${pills('kit', me.kit.map(k => k.kind))}${me.kit.length ? h`<div>${[...me.kit].sort((a, b) => liked.includes(b.id) - liked.includes(a.id)).map(k => h`<div class="item" data-kind="${k.kind}"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div class="row" style="min-width:0;padding-top:8px"><h3>${k.title}</h3><span class="tag">${k.kind}</span></div><button class="heart" data-do="like" data-id="${k.id}" aria-pressed="${liked.includes(k.id)}" aria-label="Save ${k.title} to the top">${HEART}</button></div>${k.caption ? h`<p style="white-space:pre-line">${k.caption.replaceAll('{CODE}', me.me.code)}</p>` : ''}
+      <div class="row">${ext(k.url, 'Open', 'btn s')}${k.caption ? h`<button class="btn s alt" data-copy="${k.caption.replaceAll('{CODE}', me.me.code)}">Copy caption</button>` : ''}</div></div>`)}</div>` : h`<p class="quiet">Posters, reels and captions will appear here once the team adds them.</p>`}</div></section>`;
+  },
+
+  /* Team */
+  overview() {
+    if (tm.user.role !== 'Lead') return h`<section class="band"><div class="in stackv gap"><h1>Hi ${tm.user.name.split(' ')[0]}</h1><p>${n1(tm.queue.length, 'submission')} waiting, ${tm.queue.filter(x => x.late).length} older than 48 hours.</p><div><button class="btn" data-go="review">Open the review queue</button></div></div></section>`;
+    const c = tm.counts, late = tm.queue.filter(x => x.late).length, apps = tm.ambs.filter(a => a.status === 'Applied').length;
+    const days = [...Array(14)].map((_, i) => { const d = new Date(tm.today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 13 + i); return d.toISOString().slice(0, 10); });
+    const top = Math.max(1, ...days.map(d => tm.days[d] || 0));
+    const nudge = `${n1(c.today, 'new registration')} today, ${fmt(c.regs)} in total. Leading now: ${tm.board.slice(0, 3).map(a => `${a.name} (${a.points})`).join(', ')}. Send today's proof before midnight!`;
+    const week = `${tm.rules.FEST_NAME} ambassador leaderboard, final for last week:\n${tm.lastWeek.map((a, i) => `${i + 1}. ${a.name}, ${a.college}: ${a.points} points`).join('\n')}`;
+    const todo = [[late, 'late review', 'review'], [tm.queue.length - late, 'other review', 'review'], [apps, 'application', 'people'], [tm.flags.length, 'flagged registration', 'regs'], [tm.claims.length, 'code claim', 'regs']].filter(x => x[0]);
+    return h`<section class="main band"><div class="in stackv gap"><h1><span data-n>${fmt(c.regs)}</span> of ${fmt(tm.target)} registrations</h1><div class="bar"><i style="width:${Math.min(100, tm.target ? c.regs / tm.target * 100 : 100)}%"></i></div>
+        <div class="stats"><div><b>${fmt(c.today)}</b>new today</div><div><b>${fmt(c.credited)}</b>came through ambassadors</div><div><b>${fmt(c.active)}</b>active ambassadors</div><div><b>${fmt(c.colleges)}</b>colleges covered</div><div><b>${fmt(c.attended)}</b>checked in</div></div></div></section>
+      <section class="band"><div class="in two"><div class="stackv"><h2>Needs you</h2>${todo.length ? h`<div>${todo.map(([n, l, v]) => h`<div class="item" style="padding:8px 0"><div class="row between"><span><b>${n}</b> ${n === 1 ? l : l + 's'}</span><button class="btn s alt" data-go="${v}">Open</button></div></div>`)}</div>` : h`<p class="quiet">All clear. Nothing is waiting.</p>`}
+          <h3>Ready to post</h3><div class="row"><button class="btn s alt" data-copy="${nudge}">Copy tonight's nudge</button>${tm.lastWeek.some(a => a.points) ? h`<button class="btn s alt" data-copy="${week}">Copy last week's top 3</button>` : ''}</div></div>
+        <div class="stackv"><h2>New registrations by import day</h2><div class="cols" role="img" aria-label="New registrations over the last 14 days">${days.map((d, i) => h`<div title="${day(d)}: ${tm.days[d] || 0}"><span>${tm.days[d] || ''}</span><i style="height:${(tm.days[d] || 0) / top * 105}px"></i><span class="mute">${i % 3 === 1 ? Number(d.slice(8)) : new Raw('&nbsp;')}</span></div>`)}</div><p class="mute small">Dates run from ${day(days[0])} to ${day(days[13])}.</p></div></div></section>
+      <section class="wash band"><div class="in two"><div class="stackv"><h2>Top ambassadors</h2>${tm.board.length ? table(['Rank', 'Ambassador', '#Points', 'This week'], tm.board.slice(0, 10).map(a => [a.rank, h`<b>${a.name}</b><br><span class="mute small">${a.college}</span>`, fmt(a.points), move(a.move)]), '') : h`<p>No active ambassadors yet.</p>`}</div>
+        <div class="stackv"><h2>Colleges with no ambassador</h2><p>They're registering without anyone pushing. Recruit here next.</p>${tm.gaps.length ? table(['College', '#Registrations'], tm.gaps.map(g => [g.college, g.regs]), '') : h`<p>None right now.</p>`}</div></div></section>`;
+  },
+  review() {
+    // Grouped by task. The task with the longest wait comes first, and so does the oldest proof inside each task.
+    const old = [...tm.queue].sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0), tasks = [...new Set(old.map(x => x.title))], queue = tasks.flatMap(t => old.filter(x => x.title === t));
+    const lead = tm.user.role === 'Lead', easy = tm.queue.filter(x => x.type === 'GROUP' && !x.spot && !x.flag).length;
+    return h`<section class="band"><div class="in stackv gap"><div class="row between"><h1>Review</h1>${easy ? h`<button class="btn alt" data-do="passGroups">Approve ${n1(easy, 'group share')} not picked for a spot check</button>` : ''}</div>
+      ${pills('review', queue.map(x => x.title))}
+      ${queue.length ? h`<div>${queue.map(x => h`<div class="item" data-kind="${x.title}" id="q-${x.id}"><div class="row between"><h3>${x.title}</h3><div class="row">${x.late ? h`<span class="tag bad">Over 48 hours</span>` : ''}${x.spot ? h`<span class="tag sun">Spot check</span>` : ''}${x.status === 'Second review' ? h`<span class="tag sun">First score ${x.mine ? 'by you: ' + x.score1 : 'given'}</span>` : ''}</div></div>
+        <span>${x.amb} (${x.ambId}), ${ext('https://www.instagram.com/' + encodeURIComponent(x.handle || '') + '/', '@' + x.handle)} <span class="mute">sent ${day(x.at)}, ${x.at.slice(11, 16)}</span></span>${x.flag ? h`<p class="err">${x.flag}</p>` : ''}${x.note ? h`<p style="white-space:pre-line">${x.note}</p>` : ''}
+        <div class="row">${ext(x.link, 'Open post', 'btn s alt')}${x.hasFile ? h`<button class="btn s alt" data-do="see" data-id="${x.id}">See screenshot</button>` : ''}
+        ${x.type === 'REEL' ? (x.mine ? h`<span class="mute">Waiting for a second reviewer</span>` : h`<label class="row" style="flex-wrap:nowrap">Score<input type="number" min="${tm.rules.REEL_MIN}" max="${tm.rules.REEL_MAX}" style="width:84px" placeholder="${tm.rules.REEL_MIN}-${tm.rules.REEL_MAX}"></label><button class="btn s" data-do="approve" data-id="${x.id}">Save score</button>`) : h`<button class="btn s" data-do="approve" data-id="${x.id}">Approve (${x.worth} points)</button>`}
+        <button class="btn s alt" data-do="reject" data-id="${x.id}">Reject</button></div></div>`)}</div>` : h`<p class="quiet">The queue is empty.</p>`}
+      <div class="stackv"><h2>Recently decided</h2>${tm.done.length ? table(['Submission', 'Ambassador', 'Result', 'Reviewer', ''], tm.done.map(x => [x.title, x.amb, h`<span>${tag(x.status)} ${x.status === 'Approved' ? x.points + ' points' : x.reason}</span>`, x.by, lead ? h`<button class="btn s alt" data-do="reopen" data-id="${x.id}">Reopen</button>` : ''])) : h`<p class="mute">Nothing yet.</p>`}</div></div></section>`;
+  },
+  regs() {
+    const act = tm.ambs.filter(a => a.status === 'Active' || a.status === 'Warned').map(a => [a.id, `${a.name} (${a.code})`]);
+    return h`<section class="band"><div class="in stackv gap"><h1>Registrations</h1><div class="two"><div class="stackv"><h2>Import from Unstop</h2><p>Export one competition's full list from Unstop and drop it in. Importing the same list again never double-counts.</p></div>
+        <div class="stackv">${importer()}</div></div>
+      <div class="stackv"><h2>Flagged codes (${tm.flags.length})</h2>${tm.flags.length ? h`<div>${tm.flags.map(r => h`<div class="item" data-key="${r.key}"><div class="row between"><h3>${r.flag}</h3><span class="tag">${r.rawCode}</span></div><span>${r.name}, ${r.email}<span class="mute"> for ${r.competition}${r.team ? ', team ' + r.team : ''}</span></span>
+        <div class="row"><select aria-label="Ambassador to credit" style="width:auto;max-width:100%">${opts([['', 'Choose ambassador'], ...act], r.suggest)}</select><button class="btn s" data-do="credit">Credit</button><button class="btn s alt" data-do="nocode">Credit nobody</button><button class="btn s alt" data-do="void" data-hold="Remove this registration from all counts?">Hold if fake or cancelled</button></div></div>`)}</div>` : h`<p class="quiet">No suspicious codes.</p>`}</div>
+      <div class="stackv"><h2>Code claims (${tm.claims.length})</h2>${tm.claims.length ? h`<div>${tm.claims.map(c => h`<div class="item"><span><b>${c.amb}</b> says they referred <b>${c.email}</b> for ${c.competition}</span>
+        ${c.matches.length ? c.matches.map(r => { const ok = r.status === 'No code' && !r.rawCode; return h`<div class="row between"><span>${r.competition}: ${ok ? 'code left empty, so this can be credited' : `not claimable (${r.rawCode ? 'code entered: ' + r.rawCode : r.status.toLowerCase()})`}</span>${ok ? h`<button class="btn s" data-do="okclaim" data-id="${c.id}" data-key="${r.key}">Accept</button>` : ''}</div>`; }) : h`<p class="mute">No registration with this email yet. It may arrive with the next import.</p>`}
+        <div><button class="btn s alt" data-do="noclaim" data-id="${c.id}">Reject claim</button></div></div>`)}</div>` : h`<p class="quiet">No claims waiting.</p>`}</div></div></section>`;
+  },
+  people() {
+    const apps = tm.ambs.filter(a => a.status === 'Applied');
+    return h`<section class="band"><div class="in stackv gap"><h1>Ambassadors</h1><div class="stackv"><h2>Applications (${apps.length})</h2>${apps.length ? h`<div>${apps.map(a => h`<div class="item"><div class="row between"><h3>${a.name}</h3><span class="mute">${day(a.appliedAt)}</span></div><span>${a.college}, ${a.year}. ${ext('https://www.instagram.com/' + encodeURIComponent(a.instagram) + '/', '@' + a.instagram)}, ${n1(a.followers, 'follower')}</span><p>${a.why}</p><span class="mute small">${a.email}, ${a.phone}</span>
+        <div class="row"><button class="btn s" data-do="accept" data-id="${a.id}">Select and create login</button><button class="btn s alt" data-do="decline" data-id="${a.id}" data-hold="Turn down ${a.name}?">Hold to turn down</button></div></div>`)}</div>` : h`<p class="quiet">No applications waiting.</p>`}</div>
+      <div class="stackv"><div class="row between"><h2>On the program</h2><div class="row"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="ambq" type="search" aria-label="Find an ambassador" placeholder="Name, college or code" value="${ambQ}"></label><button class="btn alt" data-do="results">Download results</button></div></div>
+        <div id="amblist">${ambList()}</div></div></div></section>`;
+  },
+  checkin() {
+    return h`<section class="band"><div class="in stackv gap"><div class="stackv"><h1>Check-in</h1><p>Find each registration at the fest desk and mark it present. A team counts once.</p></div><form data-form="find" class="row"><input name="text" type="search" required minlength="3" aria-label="Name, email or team" placeholder="Name, email or team" style="flex:1 1 240px;width:auto" value="${found ? found.text : ''}"><button class="btn">Find</button><p class="err" role="alert"></p></form>
+      ${found ? found.regs.length ? table(['Name', 'Competition', 'Team', ''], found.regs.map(r => [h`<span><b>${r.name}</b><br><span class="mute small">${r.email}</span></span>`, r.competition, r.team ? `${r.team} (${r.size})` : '', h`<button class="btn s ${r.attended ? 'alt' : ''}" data-do="attend" data-key="${r.key}">${r.attended ? 'Undo check-in' : 'Mark present'}</button>`])) : h`<p class="quiet">No match. Try their email.</p>` : ''}</div></section>`;
+  },
+  content() {
+    return h`<section class="band"><div class="in stackv gap"><h1>Tasks and kit</h1><div class="stackv"><div class="row between"><h2>Tasks</h2><button class="btn" data-do="task">New task</button></div>${table(['Task', 'Type', 'Dates', 'Shown', ''], tm.tasks.map(t => [h`<b>${t.title}</b>`, WHAT[t.type], t.due ? h`<span>${t.opens ? day(t.opens) + ' to ' : 'until '}${day(t.due)}${t.weekly ? ', weekly' : ''}</span>` : 'Any time', t.active ? 'Yes' : 'No', h`<button class="btn s alt" data-do="task" data-id="${t.id}">Edit</button>`]))}</div>
+      <div class="stackv"><div class="row between"><h2>Kit</h2><button class="btn" data-do="kit">Add item</button></div>${tm.kit.length ? table(['Item', 'Kind', 'Shown', ''], tm.kit.map(k => [h`<b>${k.title}</b>`, k.kind, k.active ? 'Yes' : 'No', h`<button class="btn s alt" data-do="kit" data-id="${k.id}">Edit</button>`])) : h`<p class="quiet">Add Drive links to posters and reels, and captions people can copy. Write {CODE} in a caption and each ambassador sees their own code.</p>`}</div>
+      <div class="two"><form data-form="notice" class="stackv"><h2>Post a notice</h2><label>Message to all ambassadors<textarea name="text" required maxlength="500"></textarea></label><p class="err" role="alert"></p><div><button class="btn">Post notice</button></div></form><div class="stackv"><h2>Recent notices</h2>${tm.notices.length ? tm.notices.map(n => h`<p><b>${day(n.at)}:</b> ${n.text}</p>`) : h`<p class="mute">None yet.</p>`}</div></div></div></section>`;
+  },
+  settings() {
+    return h`<section class="band"><div class="in stackv gap"><h1>Settings</h1><form data-form="settings" class="stackv"><p>New registration values apply to every listed registration at its next import. Task points already awarded stay as they are.</p><div class="form">${tm.settings.map(s => s.key === 'APPLY_OPEN' ? h`<label class="ck"><input type="checkbox" role="switch" class="sw" name="${s.key}" ${s.value === 'yes' ? new Raw('checked') : ''}>Applications are open</label>` : h`<label>${s.about}<input name="${s.key}" type="${s.number ? 'number' : /_URL$/.test(s.key) ? 'url' : 'text'}" value="${s.value}"></label>`)}</div><p class="err" role="alert"></p><div><button class="btn">Save settings</button></div></form>
+      <div class="two"><div class="stackv"><h2>Team access</h2><p>Leads can do everything. Reviewers see only the review queue and check-in. Original reels need two people.</p>${table(['Name', 'Role', ''], tm.team.map(t => [h`<span><b>${t.name}</b><br><span class="mute small">${t.email}</span></span>`, t.active ? t.role : 'Off', t.email === tm.user.email ? 'You' : h`<button class="btn s alt" data-do="member" data-email="${t.email}" ${t.active ? h`data-hold="Turn off access for ${t.name}?"` : ''}>${t.active ? 'Hold to turn off' : 'Turn on'}</button>`]), '')}</div>
+      <form data-form="member" class="stackv"><h2>Add someone</h2><label>Name<input name="name" required maxlength="80"></label><label>Email<input name="email" type="email" required></label><label>Role<select name="role">${opts(['Reviewer', 'Lead'])}</select></label><p class="err" role="alert"></p><div><button class="btn">Add and create login</button></div></form></div></div></section>`;
+  }
+};
+const HEART = new Raw(['', 'f'].map((c, i, a) => (i ? '' : '<svg viewBox="0 0 24 24" aria-hidden="true">') + `<path class="${c}" d="M12 20.5S3 15.2 3 8.9A4.9 4.9 0 0 1 12 6.3a4.9 4.9 0 0 1 9 2.6c0 6.3-9 11.6-9 11.6z"/>` + (i ? '</svg>' : '')).join(''));
+const ordinal = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+
+/* ---------- Unstop import ---------- */
+const FIELDS = [['email', 'Email', /e-?mail/i], ['name', 'Name', /^(?!.*(team|college|organi|institut|user ?name)).*name/i], ['phone', 'Phone', /phone|mobile|contact/i], ['code', 'Ambassador code', /ambassador|referr|\bca\b.*code|code/i],
+  ['college', 'College', /college|organi[sz]ation|institut|universit/i], ['team', 'Team ID or name', /team.*id/i, /team(?!.*(size|count|members)).*/i], ['role', 'Role in team', /role|type.*(member|candidate)|leader/i], ['size', 'Team size', /team.*(size|count)|no.*members/i]];
+function importer() {
+  if (imp && imp.result) {
+    const r = imp.result;
+    return h`<div class="quiet stackv"><h3>${imp.comp} imported</h3><p>${r.added} new, ${r.updated} updated. Now ${r.credited} credited, ${r.flagged} flagged, ${r.noCode} with no code.</p>${r.duplicates ? h`<p>${n1(r.duplicates, 'duplicate')} ignored.</p>` : ''}${r.skipped ? h`<p>${n1(r.skipped, 'row')} had no email and ${r.skipped === 1 ? 'was' : 'were'} skipped.</p>` : ''}${r.missing ? h`<p class="err">${n1(r.missing, 'earlier registration')} not in this file. If someone cancelled, mark it below. If you exported only part of the list, export all of it.</p>` : ''}<div><button class="btn s" data-do="impnew">Import another</button></div></div>`;
+  }
+  if (!imp) return h`<label>Unstop export (CSV or Excel)<input type="file" id="impfile" accept=".csv,.xlsx,.xls,text/csv"></label><p class="err" id="imperr" role="alert"></p>`;
+  return h`<form data-form="import" class="form"><label class="all">Competition<input name="competition" required maxlength="120" list="comps" value="${imp.comp}"><datalist id="comps">${tm.comps.map(c => h`<option value="${c}">`)}</datalist></label><p class="all">${n1(imp.rows.length, 'row')} found. Check that each column is matched.</p>
+    ${FIELDS.map(([k, l]) => h`<label>${l}${k === 'email' ? ' (needed)' : ''}<select name="${k}" ${k === 'email' ? new Raw('required') : ''}>${opts([['', 'Not in this file'], ...imp.head.map((c, i) => [String(i), c || 'Column ' + (i + 1)])], imp.map[k])}</select></label>`)}<p class="err all" role="alert"></p><div class="row all"><button class="btn">Import</button><button type="button" class="btn alt" data-do="impnew">Cancel</button></div></form>`;
+}
+function parseCsv(t) {
+  t = t.replace(/^\ufeff/, ''); const first = t.split('\n')[0], sep = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  const out = [[]]; let cur = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += c; i++; } else q = false; } else cur += c; }
+    else if (c === '"' && cur === '') q = true;
+    else if (c === sep) { out[out.length - 1].push(cur); cur = ''; }
+    else if (c === '\n') { out[out.length - 1].push(cur.replace(/\r$/, '')); cur = ''; out.push([]); }
+    else cur += c;
+  }
+  out[out.length - 1].push(cur); return out;
+}
+async function readSheet(file) {
+  let grid;
+  if (/\.xlsx?$/i.test(file.name)) {
+    if (!window.XLSX) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = () => no(new Error("Couldn't load the Excel reader. Save the file as CSV and try again.")); document.head.append(s); });
+    const wb = XLSX.read(await file.arrayBuffer()); grid = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+  } else grid = parseCsv(await file.text());
+  grid = grid.filter(r => r.some(c => String(c).trim()));
+  // Exports sometimes start with a title line, so the header is the first row that mentions an email.
+  const at = Math.max(0, grid.findIndex(r => r.some(c => /e-?mail/i.test(c)) && !r.some(c => /@/.test(c))));
+  const head = (grid[at] || []).map(c => String(c).trim()), rows = grid.slice(at + 1);
+  if (!rows.length) throw new Error('That file has no registrations in it.');
+  const map = {}, used = new Set();
+  for (const [k, , ...res] of FIELDS) for (const re of res) { if (map[k]) break; const i = head.findIndex((c, j) => !used.has(j) && re.test(c)); if (i >= 0) { map[k] = String(i); used.add(i); } }
+  return { comp: '', head, rows, map };
+}
+/* Shrinks phone screenshots so uploads are quick on mobile data. */
+async function shrink(file) {
+  let bmp; try { bmp = await createImageBitmap(file); } catch { throw new Error('That file is not an image we can read. Use a JPG or PNG.'); }
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .82);
+}
+function download(name, rows) {
+  const csv = rows.map(r => r.map(c => { c = String(c ?? ''); if (/^[=+\-@\t]/.test(c) && isNaN(c)) c = "'" + c; return '"' + c.replaceAll('"', '""') + '"'; }).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+/* ---------- Actions ---------- */
+/* With no mail service, the lead sees the login message once and passes it on. */
+function mailed(d, ok) {
+  const f = d.mail && d.mail.failed[0];
+  if (f) modal(h`<div class="stackv"><h2>Send them this login</h2><p>The passcode won't be shown again, so send it before you close this.</p><p class="quiet" style="white-space:pre-line">${f.body}</p><div class="row">${f.phone ? ext('https://wa.me/91' + f.phone + '?text=' + encodeURIComponent(f.body), 'Send on WhatsApp', 'btn') : ''}<button class="btn alt" data-copy="${f.body}">Copy message</button><button class="btn alt" data-do="close">Close</button></div></div>`);
+  else toast(ok);
+}
+const ask = (title, label, form, extra = {}) => modal(h`<form data-form="${form}" class="stackv"><h2>${title}</h2>${Object.entries(extra).map(([k, v]) => h`<input type="hidden" name="${k}" value="${v}">`)}<label>${label}<textarea name="reason" required maxlength="200"></textarea></label><p class="err" role="alert"></p><div class="row"><button class="btn">Reject</button>${closer}</div></form>`);
+const act = async (fn, args, msg) => { const d = await call(fn, args); await sent(); await refresh(msg); return d; };
+
+const DO = {
+  close: () => $('#dlg').close(),
+  async signout() { store.set(''); me = tm = found = imp = null; await openSide('home'); },
+  like(b) {
+    const id = b.dataset.id, on = !liked.includes(id); liked = on ? [...liked, id] : liked.filter(x => x !== id); b.setAttribute('aria-pressed', on);
+    try { localStorage.kz27liked = JSON.stringify(liked); } catch {} toast(on ? 'Saved to the top of your kit on this device' : 'Removed from saved');
+  },
+  async forgot() { const login = $('[name=login]').value.trim(); if (!login) throw new Error('Type your code or email first.'); await call('forgot', { login }); toast('If that account exists, a new passcode is on its way.'); },
+  proof(b) {
+    const t = me.tasks.find(x => x.id === b.dataset.id), T = t.type, shot = T === 'STORY' || T === 'GROUP', link = T === 'REPOST' || T === 'REEL', any = T === 'CUSTOM';
+    modal(h`<form data-form="submit" class="stackv"><h2>${t.title}</h2><p>${t.brief}</p><input type="hidden" name="taskId" value="${t.id}">
+      ${link || any ? h`<label>Link${any ? ' (optional)' : ' to the post'}<input name="link" type="url" placeholder="https://www.instagram.com/…" ${link ? new Raw('required') : ''}></label>` : ''}${shot || any ? h`<label>Screenshot${any ? ' (optional)' : ''}<input name="file" type="file" accept="image/*" ${shot ? new Raw('required') : ''}></label>` : ''}
+      <label>${T === 'GROUP' ? 'Group name and member count' : T === 'PARTNER' ? 'Society, contact person, and their phone or email' : 'Comment (optional)'}<textarea name="note" maxlength="600" ${T === 'GROUP' || T === 'PARTNER' ? new Raw('required') : ''}></textarea></label><p class="err" role="alert"></p><div class="row"><button class="btn">Send proof</button>${closer}</div></form>`);
+  },
+  async see(b) {
+    const x = tm.queue.find(q => q.id === b.dataset.id) || {};
+    const about = h`<div class="stackv" style="gap:6px"><h2>${x.title}</h2><span>${x.amb} (${x.ambId})</span>${x.flag ? h`<p class="err">${x.flag}</p>` : ''}<div class="quiet" style="padding:12px 16px"><b>Comment</b><p style="white-space:pre-line;overflow-wrap:anywhere">${x.note || 'No comment was added.'}</p></div></div>`;
+    modal(h`<div class="stackv">${about}<p class="hp" role="status">Loading the screenshot</p><div class="sk" style="height:min(60vh,520px)"></div></div>`);
+    let d; try { d = await call('proof', { id: b.dataset.id }); } catch (e) { $('#dlg').close(); throw e; }
+    const img = new Image(); img.src = d.image; await img.decode().catch(() => {});
+    if (!$('#dlg').open) return; const old = $('#dlg .sk').outerHTML;
+    modal(h`<div class="stackv">${about}<div class="shot"><img alt="Submitted screenshot" src="${d.image}"></div><button class="btn alt" data-do="close">Close</button></div>`); handoff($('#dlg .shot'), old);
+  },
+  async approve(b) { const i = b.closest('.item').querySelector('input[type=number]'); const from = b.getBoundingClientRect(), x = tm.queue.find(q => q.id === b.dataset.id); const d = await call('review', { id: x.id, approve: true, score: i ? i.value : undefined }); await refresh(d.second ? 'Score saved. A second reviewer finishes it.' : 'Approved'); if (!d.second) fly(from, 'nav [data-go=people]', x.type === 'REEL' ? 'Approved' : `+${x.worth}`); },
+  reject: b => ask('Reject this submission', 'Reason (the ambassador sees this)', 'reject', { id: b.dataset.id }),
+  async passGroups() { const d = await call('passGroups'); await refresh(n1(d.count, 'group share') + ' approved'); },
+  reopen: b => act('reopen', { id: b.dataset.id }, 'Back in the queue. Any points were taken off.'),
+  async accept(b) { const d = await call('decide', { id: b.dataset.id, accept: true }); await refresh(); mailed(d, `Selected. Code ${d.code} is on its way by email.`); },
+  decline: b => act('decide', { id: b.dataset.id, accept: false }, 'Turned down. No email was sent.'),
+  credit(b) { const i = b.closest('.item'), id = $('select', i).value; if (!id) throw new Error('Choose an ambassador first.'); return act('resolve', { key: i.dataset.key, action: 'credit', ambId: id }, 'Credited'); },
+  nocode: b => act('resolve', { key: b.closest('.item').dataset.key, action: 'nocode' }, 'Kept, with nobody credited'),
+  void: b => act('resolve', { key: b.closest('.item').dataset.key, action: 'void' }, 'Removed from all counts'),
+  okclaim: b => act('decideClaim', { id: b.dataset.id, key: b.dataset.key, accept: true }, 'Claim accepted'),
+  noclaim: b => ask('Reject this claim', 'Reason (the ambassador sees this)', 'noclaim', { id: b.dataset.id }),
+  impnew() { imp = null; draw(); },
+  async attend(b) { const r = found.regs.find(x => x.key === b.dataset.key), on = !r.attended; await call('attend', { key: r.key, on }); r.attended = on ? 'yes' : ''; draw(); toast(on ? 'Marked present' : 'Check-in undone'); load().catch(() => {}); },
+  manage(b) {
+    const a = tm.ambs.find(x => x.id === b.dataset.id);
+    menu(b, h`<button data-do="edit" data-id="${a.id}">Change status or points</button><button data-copy="${a.code}">Copy code ${a.code}</button>${ext('https://wa.me/91' + a.phone, 'Message on WhatsApp')}<button data-do="newpass" data-id="${a.id}" data-hold="Make a new passcode for ${a.name}? The old one stops working.">Hold for a new passcode</button>`);
+  },
+  edit(b) {
+    const a = tm.ambs.find(x => x.id === b.dataset.id);
+    modal(h`<div class="stackv"><h2>${a.name}</h2><p>${a.id}, ${a.code}<br>${a.college}<br>${a.email}, ${a.phone}</p><form data-form="status" class="row"><input type="hidden" name="id" value="${a.id}"><select name="status" aria-label="Status" style="width:auto">${opts(['Active', 'Warned', 'Removed'], a.status)}</select><button class="btn s">Set status</button><p class="err" role="alert"></p></form><p class="mute small">Removed ambassadors can't sign in and leave the leaderboard.</p>
+      <form data-form="adjust" class="stackv"><h3>Add or take off points</h3><input type="hidden" name="id" value="${a.id}"><div class="form"><label>Points<input name="points" type="number" required placeholder="-10 or 10"></label><label>Reason<input name="note" required maxlength="200"></label></div><p class="err" role="alert"></p><div class="row"><button class="btn s">Save points</button></div></form><div class="row"><button class="btn s alt" data-do="close">Close</button></div></div>`);
+  },
+  async newpass(b) { const d = await call('resetPass', { id: b.dataset.id }); $('#dlg').close(); mailed(d, 'New passcode emailed'); },
+  results() {
+    const r = tm.rules;
+    download('kaizen-ambassador-results.csv', [['Rank', 'ID', 'Code', 'Name', 'College', 'Email', 'Phone', 'Registrations', 'Attended', 'Points', 'Reward'], ...tm.ambs.filter(a => a.rank).sort((a, b) => a.rank - b.rank).map(a => [a.rank, a.id, a.code, a.name, a.college, a.email, a.phone, a.regs, a.attended, a.points,
+      a.points <= 0 ? '' : [a.rank <= 3 && 'Prize', a.rank <= r.TOP_N && 'Excellence certificate and recommendation letter', a.rank > r.TOP_N && a.points >= r.CERT_MIN && 'Certificate'].filter(Boolean).join(', ')])]);
+  },
+  task(b) {
+    const t = tm.tasks.find(x => x.id === b.dataset.id) || { type: 'CUSTOM', active: 'yes', weekly: 'yes' };
+    modal(h`<form data-form="task" class="stackv"><h2>${t.id ? 'Edit task' : 'New task'}</h2><input type="hidden" name="id" value="${t.id || ''}"><label>Title<input name="title" required maxlength="100" value="${t.title || ''}"></label><label>Type<select name="type">${opts([['CUSTOM', 'Custom (any proof, once each)'], ['STORY', 'Story (screenshot)'], ['REPOST', 'Repost (link)'], ['REEL', 'Original reel (link, scored)'], ['GROUP', 'Group share (screenshot)'], ['PARTNER', 'Partner (contact details)']], t.type)}</select></label>
+      <label>What to do<textarea name="brief" maxlength="600">${t.brief || ''}</textarea></label><label>Link (optional)<input name="link" type="url" value="${t.link || ''}"></label><div class="form"><label>Opens<input name="opens" type="date" value="${t.opens || ''}"></label><label>Due<input name="due" type="date" value="${t.due || ''}"></label><label>Points (custom only)<input name="points" type="number" min="0" max="200" value="${t.points || ''}"></label></div>
+      <label class="ck"><input type="checkbox" role="switch" class="sw" name="weekly" ${t.weekly ? new Raw('checked') : ''}>Counts toward the weekly bonus</label><label class="ck"><input type="checkbox" role="switch" class="sw" name="active" ${t.active ? new Raw('checked') : ''}>Show to ambassadors</label><p class="err" role="alert"></p><div class="row"><button class="btn">Save task</button>${closer}</div></form>`);
+  },
+  kit(b) {
+    const k = tm.kit.find(x => x.id === b.dataset.id) || { active: 'yes', kind: 'Poster' };
+    modal(h`<form data-form="kit" class="stackv"><h2>${k.id ? 'Edit kit item' : 'New kit item'}</h2><input type="hidden" name="id" value="${k.id || ''}"><label>Title<input name="title" required maxlength="100" value="${k.title || ''}"></label><label>Kind<select name="kind">${opts(['Poster', 'Reel', 'Caption', 'Event list', 'Other'], k.kind)}</select></label><label>Link<input name="url" type="url" value="${k.url || ''}" placeholder="https://drive.google.com/…"></label><label>Caption ({CODE} becomes their code)<textarea name="caption" maxlength="2200">${k.caption || ''}</textarea></label><label class="ck"><input type="checkbox" role="switch" class="sw" name="active" ${k.active ? new Raw('checked') : ''}>Show to ambassadors</label><p class="err" role="alert"></p><div class="row"><button class="btn">Save item</button>${closer}</div></form>`);
+  },
+  async member(b) { const t = tm.team.find(x => x.email === b.dataset.email); const d = await call('saveMember', { name: t.name, email: t.email, role: t.role, active: !t.active }); await refresh(); mailed(d, t.active ? 'Access turned off' : 'Access turned on'); }
+};
+const closeThen = async (fn, args, msg) => { const d = await call(fn, args); await sent(); $('#dlg').close(); await refresh(msg); return d; };
+const FORMS = {
+  async apply(v) { await call('apply', v); await sent(); $('#app').innerHTML = put(h`<section class="band"><div class="in stackv"><h1>That's the form</h1><p>In the real portal the team would now see this application. Open the Admin side to see it, until you reload.</p></div></section>`); scrollTo(0, 0); },
+  async login(v) { const d = await call('login', v); store.set(d.token); pub = null; await openSide(d.kind === 'a' ? 'mine' : 'overview'); },
+  async submit(v, f) { const file = f.elements.file && f.elements.file.files[0]; delete v.file; if (file) v.image = await shrink(file); const from = $('button', f).getBoundingClientRect(); await closeThen('submit', v, 'Sent. The team reviews proof within 48 hours.'); fly(from, 'nav [data-go=mine]', 'Proof'); },
+  claim: v => act('claim', v, 'Claim sent'),
+  reject: v => closeThen('review', v, 'Rejected'),
+  noclaim: v => closeThen('decideClaim', { ...v, accept: false }, 'Claim rejected'),
+  status: v => closeThen('status', v, 'Status saved'),
+  adjust: v => closeThen('adjust', v, 'Points saved'),
+  task: (v, f) => closeThen('saveTask', { ...v, weekly: f.elements.weekly.checked, active: f.elements.active.checked }, 'Task saved'),
+  kit: (v, f) => closeThen('saveKit', { ...v, active: f.elements.active.checked }, 'Kit saved'),
+  notice: v => act('notice', v, 'Notice posted'),
+  settings: (v, f) => act('saveSettings', { values: { ...v, APPLY_OPEN: f.elements.APPLY_OPEN.checked ? 'yes' : 'no' } }, 'Settings saved'),
+  async member(v) { const d = await call('saveMember', v); await sent(); await refresh(); mailed(d, 'Added. Their login is on its way by email.'); },
+  async find(v) { found = { text: v.text, ...await call('findRegs', v) }; draw(); },
+  async import(v) {
+    imp.comp = v.competition.trim(); FIELDS.forEach(([k]) => imp.map[k] = v[k]);
+    const rows = imp.rows.map(r => Object.fromEntries(FIELDS.filter(([k]) => v[k] !== '').map(([k]) => [k, String(r[v[k]] ?? '')])));
+    const result = await call('importRegs', { competition: imp.comp, rows }); await sent(); imp = { comp: imp.comp, result }; await refresh('Import finished');
+  }
+};
+
+async function run(b) {
+  pressed = b.getBoundingClientRect(); if (b.dataset.do !== 'manage') shutMenu(); b.disabled = true;
+  try { await DO[b.dataset.do](b); } catch (x) { toast(x.message); } finally { b.disabled = false; }
+}
+document.addEventListener('click', async e => {
+  const side = e.target.closest('[data-as]');
+  if (side) {
+    if ($('#dlg').open) $('#dlg').close();
+    me = tm = pub = found = imp = null; store.set(await DEMO.signIn(side.dataset.as, 'KAIZEN27'));
+    return openSide(kind() === 'a' ? 'mine' : 'overview');
+  }
+  const pick = e.target.closest('[data-pick]'); if (pick) { picked[pick.parentElement.dataset.pills] = pick.dataset.pick; return setPills(true); }
+  if (e.target.closest('#menu a')) return shutMenu();
+  const b = e.target.closest('[data-go],[data-do],[data-copy]'); if (!b) return;
+  if (b.dataset.copy !== undefined) { shutMenu(); return copy(b.dataset.copy); }
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.hold !== undefined && (performance.now() - lastPress < 1500 || !confirm(b.dataset.hold))) return;
+  run(b);
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, err = $('.err', f), btn = $('button:not([type=button])', f);
+  if (btn.disabled) return; err.textContent = ''; btn.disabled = true;
+  const data = Object.fromEntries(new FormData(f)); startSend(btn, f.dataset.form === 'import' || !!(f.elements.file && f.elements.file.files[0])); const mine = going;
+  try { await FORMS[f.dataset.form](data, f); } catch (x) { err.textContent = x.message; } finally { endSend(mine); if (going === mine) going = null; btn.disabled = false; }
+});
+document.addEventListener('change', async e => {
+  tick(e.target);
+  if (e.target.name === 'side') $('#who').textContent = e.target.value === 't' ? 'Your email' : 'Your code or email';
+  if (e.target.id !== 'impfile' || !e.target.files[0]) return;
+  try { imp = await readSheet(e.target.files[0]); draw(); } catch (x) { $('#imperr').textContent = x.message; }
+});
+document.addEventListener('input', e => { tick(e.target); if (e.target.id === 'ambq') { ambQ = e.target.value; $('#amblist').innerHTML = put(ambList()); } });
+
+(async () => {
+  try { await load(); go({ a: 'mine', t: 'overview' }[kind()] || 'home'); handoff($('#app'), SKELETON); }
+  catch (x) { if (!store.get() && !pub) { try { await load(); view = 'login'; return draw(); } catch (y) { x = y; } } failed(x); }
+})();
+}
+</script>
+</body>
+</html>

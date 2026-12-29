@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+*.csv
+*.xlsx
+.env
+*.tgz
+*.mp4
+.vercel
+LOGIN.txt
+.env*
+
+.vercel
+.env*

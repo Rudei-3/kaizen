@@ -1,0 +1,5 @@
+project_id = "kaizen-portal"
+
+# The portal has its own logins, checked inside the function.
+[functions.api]
+verify_jwt = false

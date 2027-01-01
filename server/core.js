@@ -379,14 +379,15 @@ function apply_(q) {
     phone: phone_(q.phone), email: email_(q.email),
     instagram: text_(q.instagram, 60, 'Instagram handle').replace(/^.*instagram\.com\//i, '').replace(/^@/, '').replace(/[\/?].*$/, '').toLowerCase(),
     followers: Math.max(0, Math.min(1e8, parseInt(q.followers, 10) || 0)), why: text_(q.why, 600, 'Your reason'),
-    status: 'Applied', appliedAt: stamp_()
+    appliedAt: stamp_()
   };
   if (a.phone.length !== 10) fail_('Enter a 10-digit phone number.');
   if (!/^[a-z0-9._]{1,30}$/.test(a.instagram)) fail_("That Instagram handle doesn't look right.");
-  if (find_('Ambassadors', function (r) { return r.email === a.email || r.phone === a.phone; })) fail_('We already have an application with that email or phone.');
-  a.id = nextId_('Ambassadors', 'APP-');
+  if (find_('Ambassadors', function (r) { return r.email === a.email || r.phone === a.phone; })) fail_('Someone has already joined or applied with that email or phone. If it was you, sign in, or ask the team for a new passcode.');
+  // Nobody has to approve it: the login goes straight back to the applicant, and is shown only this once.
+  enroll_(a, 'Self sign-up');
   add_('Ambassadors', a);
-  return {};
+  return { id: a.id, code: a.code, pass: setPass_(a) };
 }
 
 /* ---------- Ambassador ---------- */
@@ -616,22 +617,30 @@ function reopen_(q, u) {
 
 /* ---------- Team: ambassadors ---------- */
 
+/** Only for people who applied back when a lead had to select them. New applicants get their login in apply_. */
 function decide_(q, u) {
   var a = need_('Ambassadors', q.id);
   if (a.status !== 'Applied' && a.status !== 'Rejected') fail_('This application is already decided.');
-  a.decidedAt = stamp_(); a.decidedBy = u.email;
-  if (!q.accept) { a.status = 'Rejected'; return {}; }
+  if (!q.accept) { a.status = 'Rejected'; a.decidedAt = stamp_(); a.decidedBy = u.email; return {}; }
+  enroll_(a, u.email);
+  newPass_(a, "You're a Kaizen Campus Ambassador");
+  return { id: a.id, code: a.code };
+}
+/** Gives someone their ID and referral code, and puts them on the program. */
+function enroll_(a, by) {
   var n = T_('Ambassadors').rows.reduce(function (m, r) { return r.id.indexOf('KZ27-') === 0 ? Math.max(m, Number(r.id.slice(5)) || 0) : m; }, 0) + 1;
   var first = (a.name.normalize('NFD').toUpperCase().match(/[A-Z]{2,}/) || ['CA'])[0].slice(0, 8);
   a.id = 'KZ27-' + ('00' + n).slice(-Math.max(3, String(n).length));
   a.code = 'KZ-' + first + (n < 10 ? '0' + n : n);
-  a.status = 'Active';
-  newPass_(a, "You're a Kaizen Campus Ambassador");
-  return { id: a.id, code: a.code };
+  a.status = 'Active'; a.decidedAt = stamp_(); a.decidedBy = by;
 }
-function newPass_(a, subject) {
+function setPass_(a) {
   var pass = passcode_();
   a.hash = hash_(a.id, pass); a.resetHash = a.resetAt = '';
+  return pass;
+}
+function newPass_(a, subject) {
+  var pass = setPass_(a);
   mail_(a.email, subject, 'Hi ' + a.name + ',\n\nYour referral code: ' + a.code + '\nYour passcode: ' + pass + '\n\nSign in here: ' + url_() +
     '\n\nAsk everyone who registers on Unstop because of you to enter your referral code. Keep the passcode to yourself.\n\nTeam Kaizen, NSS IIT Delhi', pass, a.phone);
 }

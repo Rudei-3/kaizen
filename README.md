@@ -13,7 +13,7 @@ A website that runs the campus ambassador program for Kaizen '27, the social fes
 
 Students at other colleges bring people to Kaizen. Without a tool, the team has to track codes, screenshots and scores in chats and spreadsheets. The portal does it in one place:
 
-- Students **apply**, and the team picks who gets in.
+- Students **apply** and get their login straight away. Nobody has to approve it.
 - Each ambassador gets a **referral code**, such as `KZ-RIYA01`.
 - People still register on **Unstop** and type that code there. The team imports Unstop's list, and the portal credits the right ambassador.
 - Ambassadors send **proof** of stories, reels and posters. The team approves it.
@@ -30,8 +30,8 @@ Students at other colleges bring people to Kaizen. Without a tool, the team has 
 
 ## How it works, start to finish
 
-1. **Apply.** A student fills in the form on the site.
-2. **Select.** A lead opens **Ambassadors** and clicks **Select and create login**. The portal shows a message with the code and passcode. Send it on WhatsApp before closing the box, because the passcode isn't shown again.
+1. **Apply.** A student fills in the form on the site. To stop new sign-ups, turn off **Applications are open** in **Settings**.
+2. **Get the login.** Their code and passcode appear on screen at once, and no email is sent. The passcode isn't shown again, so they should save it. Anyone who applied before this change is listed under **Ambassadors > Earlier applications**, where a lead can still create their login.
 3. **Share.** The ambassador signs in and shares their code. **Copy invite** gives them a ready message.
 4. **Do tasks.** They open **Tasks**, do one and click **Send proof** with a link or screenshot.
 5. **Review.** The team opens **Review** and approves or rejects it. Original reels need scores from two different people.

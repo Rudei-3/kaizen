@@ -9,8 +9,7 @@ export async function seedDemo(p, shot) {
   const ambs = [];
   for (const [i, [name, college]] of people.entries()) {
     await p.clearLimits(); back(16);
-    await p.call('apply', { name, college, year: '2nd year', phone: '10000000' + (10 + i), email: `amb${i + 1}@example.com`, instagram: 'kaizen_demo_' + (i + 1), followers: 300 + i * 210, why: 'I run events for our society and know most of the first-years.' });
-    const r = await p.call('decide', { id: 'APP-1', accept: true }, lead);
+    const r = await p.call('apply', { name, college, year: '2nd year', phone: '10000000' + (10 + i), email: `amb${i + 1}@example.com`, instagram: 'kaizen_demo_' + (i + 1), followers: 300 + i * 210, why: 'I run events for our society and know most of the first-years.' });
     back(0);
     ambs.push({ ...r, token: await p.signIn(r.code, 'KAIZEN27') });
   }
@@ -35,6 +34,5 @@ export async function seedDemo(p, shot) {
   back(0); await p.call('submit', { taskId: 'T1', image: await shot('Story'), note: 'Posted at 6 pm.\nTagged @kaizen.iitd and added the Unstop link.' }, ambs[0].token); await p.call('submit', { taskId: 'T1', image: await shot('Story') }, ambs[3].token);
   await p.call('submit', { taskId: 'T4', image: await shot('First-years 2026'), note: 'First-years 2026, 412 members' }, ambs[2].token);
   await p.call('claim', { email: 's3@example.org', competition: 'Social Sawaal Quiz' }, ambs[4].token);
-  await p.call('apply', { name: 'Tara Bose', college: 'Kirori Mal College', year: '1st year', phone: '1000000099', email: 'tara@example.com', instagram: 'kaizen_demo_8', followers: 1240, why: 'I manage our NSS unit page and can reach every department group.' });
   p.state.now = null; await p.clearLimits();
 }

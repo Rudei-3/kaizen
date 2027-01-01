@@ -200,7 +200,7 @@ function fly(from, sel, text) {
   chip.animate([at(x0, y0, 1, 1), at(x0 + (x1 - x0) * .35, Math.max(8, Math.min(y0, y1) - 40 + Math.abs(y0 - y1) * .3), 1.1, 1), at(x1, y1, .35, .5)], { duration: 750, easing: 'cubic-bezier(.4,0,.5,1)' }).finished.finally(() => { chip.remove(); to.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], 260); });
 }
 /* Send > Sending > Sent, on the button itself. */
-const VERBS = { Send: ['Sending', 'Sent'], Save: ['Saving', 'Saved'], Post: ['Posting', 'Posted'], Import: ['Importing', 'Imported'], Add: ['Adding', 'Added'], Reject: ['Rejecting', 'Rejected'], Set: ['Saving', 'Saved'], Sign: ['Signing in'], Find: ['Finding'] };
+const VERBS = { Join: ['Joining', 'Joined'], Send: ['Sending', 'Sent'], Save: ['Saving', 'Saved'], Post: ['Posting', 'Posted'], Import: ['Importing', 'Imported'], Add: ['Adding', 'Added'], Reject: ['Rejecting', 'Rejected'], Set: ['Saving', 'Saved'], Sign: ['Signing in'], Find: ['Finding'] };
 let going = null;
 const progress = p => { if (going && going.bar) going.btn.style.setProperty('--p', p); };
 function startSend(btn, bar) { const v = VERBS[btn.textContent.trim().split(' ')[0]]; going = { btn, v, bar, was: btn.textContent }; if (!v) return; btn.style.minWidth = btn.offsetWidth + 'px'; btn.textContent = v[0]; btn.classList.add(bar ? 'load' : 'going'); if (bar) { btn.offsetWidth; progress(.06); } }
@@ -280,7 +280,7 @@ addEventListener('resize', refit); document.fonts.ready.then(refit);
 let liked = []; try { liked = JSON.parse(localStorage.kz27liked || '[]'); } catch {}
 
 /* ---------- State and navigation ---------- */
-let view = 'home', pub = null, me = null, tm = null, imp = null, found = null, ambQ = '';
+let joined = null, view = 'home', pub = null, me = null, tm = null, imp = null, found = null, ambQ = '';
 const NAV = {
   '': [['home', 'About'], ['board', 'Leaderboard'], ['apply', 'Apply'], ['login', 'Sign in']],
   a: [['mine', 'My score'], ['tasks', 'Tasks'], ['kit', 'Kit'], ['board', 'Leaderboard']],
@@ -317,7 +317,7 @@ async function refresh(msg) { await load(); draw(); if (msg) toast(msg); }
 const flyer = (code, body, art) => h`<div class="flyer">${art || ''}<div class="top">${body}</div><div class="tabs" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => h`<span class="${i === 2 || i === 6 ? 'gone' : i === 4 ? 'bent' : ''}">${code}</span>`)}</div></div>`;
 const move = m => m > 0 ? h`<span style="color:var(--ok)">up ${m}</span>` : m < 0 ? h`<span class="mute">down ${-m}</span>` : '';
 const boardTable = b => b.length ? table(['Rank', 'Ambassador', '#Registered', '#Points', '#This week'], b.map(a => ({ me: a.me, cells: [a.rank, h`<b>${a.name}</b>${a.me ? ' (you)' : ''}<br><span class="mute small">${a.college}</span>`, fmt(a.regs), h`<b>${fmt(a.points)}</b>`, move(a.move)] })), '')
-  : h`<p class="quiet">The board fills up once the first ambassadors are selected.</p>`;
+  : h`<p class="quiet">The board fills up once the first ambassadors join.</p>`;
 const pointRows = r => [
   ['Someone registers on Unstop with your code', '+' + r.REG], ['Each extra member in a team you referred', '+' + r.TEAM_EXTRA], ['A registration you referred shows up at the fest', '+' + r.ATTEND],
   [`Instagram story tagging @kaizen.iitd (${r.STORY_CAP} a day)`, '+' + r.STORY], [`Repost a Kaizen post or reel (${r.REPOST_CAP} a week)`, '+' + r.REPOST], [`Your own original reel (${r.REEL_CAP} a week)`, `+${r.REEL_MIN} to ${r.REEL_MAX}`],
@@ -328,7 +328,7 @@ const rewards = r => h`<div class="stats"><div><b>${r.CERT_MIN}+</b>points earns
 /* ---------- Pages ---------- */
 function ambList() {
   const rows = tm.ambs.filter(a => a.code && (a.name + a.college + a.code + a.email).toLowerCase().includes(ambQ.trim().toLowerCase()));
-  return rows.length ? table(['Rank', 'Ambassador', 'Code', '#Registrations', '#Attended', '#Points', 'Status', ''], rows.sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9)).map(a => [a.rank, h`<span><b>${a.name}</b><br><span class="mute small">${a.college}</span></span>`, a.code, a.regs, a.attended, h`<b>${fmt(a.points)}</b>`, tag(a.status), h`<button class="btn s alt" aria-haspopup="true" data-do="manage" data-id="${a.id}">Manage</button>`])) : h`<p class="quiet">${ambQ ? 'Nobody matches that search.' : 'Nobody has been selected yet.'}</p>`;
+  return rows.length ? table(['Rank', 'Ambassador', 'Code', '#Registrations', '#Attended', '#Points', 'Status', ''], rows.sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9)).map(a => [a.rank, h`<span><b>${a.name}</b><br><span class="mute small">${a.college}</span></span>`, a.code, a.regs, a.attended, h`<b>${fmt(a.points)}</b>`, tag(a.status), h`<button class="btn s alt" aria-haspopup="true" data-do="manage" data-id="${a.id}">Manage</button>`])) : h`<p class="quiet">${ambQ ? 'Nobody matches that search.' : 'Nobody has joined yet.'}</p>`;
 }
 const VIEWS = {
   home() {
@@ -337,11 +337,11 @@ const VIEWS = {
         <h1>Put ${r.FEST_NAME} on your campus wall</h1>
         <p style="font-size:19px">Be the Kaizen contact at your college. Share your code, bring people to the annual social fest of NSS IIT Delhi, and climb the board.</p>
         ${r.FEST_DATES ? h`<p><b>${r.FEST_DATES}</b></p>` : ''}
-        <div class="row" data-anchor>${open ? h`<button class="btn sun" data-go="apply">Apply to be an ambassador</button>` : h`<b>Applications are closed.</b>`}<button class="txt" data-go="login">I'm already selected</button></div></div>
+        <div class="row" data-anchor>${open ? h`<button class="btn sun" data-go="apply">Apply to be an ambassador</button>` : h`<b>Applications are closed.</b>`}<button class="txt" data-go="login">I already have a code</button></div></div>
         ${flyer('KZ-YOU27', h`<div class="big">Your code here</div><p>Every ambassador gets one. When someone enters it on Unstop, you score.</p>`, h`<img class="kai" src="/a/kai.webp" width="440" height="351" alt="">`)}</div></section>
       <section class="band"><div class="in stackv gap"><h2>How it works</h2><ol class="steps">
-        <li><h3>Apply</h3><p>Tell us your college and why you're a good fit. It takes two minutes.</p></li>
-        <li><h3>Get your code</h3><p>If you're selected, we send your referral code and passcode.</p></li>
+        <li><h3>Apply</h3><p>Tell us your college and how to reach you. It takes two minutes.</p></li>
+        <li><h3>Get your code</h3><p>You get your referral code and passcode on screen as soon as you apply.</p></li>
         <li><h3>Spread the word</h3><p>Use the ready-made posters, reels and captions. New tasks come out every Monday.</p></li>
         <li><h3>Watch your score</h3><p>Points appear after the daily Unstop import and once your proof is approved.</p></li></ol></div></section>
       <section class="wash band"><div class="in two"><div class="stackv"><h2>What earns points</h2>${pointsTable(r)}</div><div class="stackv gap"><h2>What you get</h2>${rewards(r)}<h2>Leading now</h2>
@@ -352,12 +352,12 @@ const VIEWS = {
   board() { return h`<section class="band"><div class="in stackv gap"><div class="stackv"><h1>Leaderboard</h1><p class="mute">Ties go to whoever's referrals actually turned up. "This week" compares with the final board last Sunday.</p></div>${boardTable((me || pub).board)}</div></section>`; },
   apply() {
     if (pub.rules.APPLY_OPEN !== 'yes') return h`<section class="band"><div class="in stackv"><h1>Applications are closed</h1><p>Follow @kaizen.iitd for the next call.</p></div></section>`;
-    return h`<section class="band"><div class="in stackv gap" style="max-width:820px"><div class="stackv"><h1>Apply</h1><p class="mute">Your phone and email are only used to run this program. If you're selected, your name and college appear on the leaderboard.</p></div>
+    return h`<section class="band"><div class="in stackv gap" style="max-width:820px"><div class="stackv"><h1>Apply</h1><p class="mute">Your phone and email are only used to run this program. Your name and college appear on the leaderboard.</p></div>
       <form data-form="apply" class="form"><label>Full name<input name="name" required maxlength="80" autocomplete="name"></label><label>College<input name="college" required maxlength="120" autocomplete="organization"></label>
       <label>Year of study<select name="year" required>${opts([['', 'Choose'], '1st year', '2nd year', '3rd year', '4th year', '5th year', 'Postgraduate'])}</select></label><label>Phone (WhatsApp)<input name="phone" type="tel" required autocomplete="tel"></label>
       <label>Email<input name="email" type="email" required autocomplete="email"></label><label>Instagram handle<input name="instagram" required maxlength="60" placeholder="@yourhandle"></label>
       <label>Instagram followers<input name="followers" type="number" min="0" required></label><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-      <label class="all">Why are you a good fit?<textarea name="why" required maxlength="600"></textarea></label><p class="err all" role="alert"></p><div class="all"><button class="btn sun">Send application</button></div></form></div></section>`;
+      <label class="all">Why are you a good fit?<textarea name="why" required maxlength="600"></textarea></label><p class="err all" role="alert"></p><div class="all"><button class="btn sun">Join and get my code</button></div></form></div></section>`;
   },
   login() {
     return h`<section class="band"><div class="in stackv gap" style="max-width:520px"><h1>Sign in</h1><form data-form="login" class="stackv"><fieldset class="pick"><legend>I'm signing in as</legend><div class="seg"><label><input type="radio" name="side" value="a" checked>Ambassador</label><label><input type="radio" name="side" value="t">Admin</label></div></fieldset><label><span id="who">Your code or email</span><input name="login" required autocomplete="username"></label>
@@ -437,8 +437,8 @@ const VIEWS = {
   },
   people() {
     const apps = tm.ambs.filter(a => a.status === 'Applied');
-    return h`<section class="band"><div class="in stackv gap"><h1>Ambassadors</h1><div class="stackv"><h2>Applications (${apps.length})</h2>${apps.length ? h`<div>${apps.map(a => h`<div class="item"><div class="row between"><h3>${a.name}</h3><span class="mute">${day(a.appliedAt)}</span></div><span>${a.college}, ${a.year}. ${ext('https://www.instagram.com/' + encodeURIComponent(a.instagram) + '/', '@' + a.instagram)}, ${n1(a.followers, 'follower')}</span><p>${a.why}</p><span class="mute small">${a.email}, ${a.phone}</span>
-        <div class="row"><button class="btn s" data-do="accept" data-id="${a.id}">Select and create login</button><button class="btn s alt" data-do="decline" data-id="${a.id}" data-hold="Turn down ${a.name}?">Hold to turn down</button></div></div>`)}</div>` : h`<p class="quiet">No applications waiting.</p>`}</div>
+    return h`<section class="band"><div class="in stackv gap"><h1>Ambassadors</h1>${apps.length ? h`<div class="stackv"><h2>Earlier applications (${apps.length})</h2><p class="mute">These people applied before logins became instant, so they still need one from you.</p><div>${apps.map(a => h`<div class="item"><div class="row between"><h3>${a.name}</h3><span class="mute">${day(a.appliedAt)}</span></div><span>${a.college}, ${a.year}. ${ext('https://www.instagram.com/' + encodeURIComponent(a.instagram) + '/', '@' + a.instagram)}, ${n1(a.followers, 'follower')}</span><p>${a.why}</p><span class="mute small">${a.email}, ${a.phone}</span>
+        <div class="row"><button class="btn s" data-do="accept" data-id="${a.id}">Select and create login</button><button class="btn s alt" data-do="decline" data-id="${a.id}" data-hold="Turn down ${a.name}?">Hold to turn down</button></div></div>`)}</div></div>` : ''}
       <div class="stackv"><div class="row between"><h2>On the program</h2><div class="row"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="ambq" type="search" aria-label="Find an ambassador" placeholder="Name, college or code" value="${ambQ}"></label><button class="btn alt" data-do="results">Download results</button></div></div>
         <div id="amblist">${ambList()}</div></div></div></section>`;
   },
@@ -525,6 +525,7 @@ const act = async (fn, args, msg) => { const d = await call(fn, args); await sen
 
 const DO = {
   close: () => $('#dlg').close(),
+  async enter() { await FORMS.login(joined); joined = null; },
   async signout() { store.set(''); me = tm = found = imp = null; await openSide('home'); },
   like(b) {
     const id = b.dataset.id, on = !liked.includes(id); liked = on ? [...liked, id] : liked.filter(x => x !== id); b.setAttribute('aria-pressed', on);
@@ -588,7 +589,13 @@ const DO = {
 };
 const closeThen = async (fn, args, msg) => { const d = await call(fn, args); await sent(); $('#dlg').close(); await refresh(msg); return d; };
 const FORMS = {
-  async apply(v) { await call('apply', v); await sent(); $('#app').innerHTML = put(h`<section class="band"><div class="in stackv"><h1>Application sent</h1><p>If you're selected, we'll send your code and passcode on WhatsApp or at ${v.email}.</p></div></section>`); scrollTo(0, 0); },
+  async apply(v) {
+    const d = await call('apply', v); if (!d.code) throw new Error("That didn't go through. Reload the page and try again."); await sent(); joined = { login: d.code, pass: d.pass, side: 'a' };
+    $('#app').innerHTML = put(h`<section class="band"><div class="in stackv gap" style="max-width:640px"><div class="stackv"><h1>You're in</h1><p>This is your login. <b>Save it now, because the passcode won't be shown again.</b></p></div>
+      <div class="quiet stackv"><p>Your referral code<br><b style="font-size:24px">${d.code}</b></p><p>Your passcode<br><b style="font-size:24px">${d.pass}</b></p></div>
+      <p>Ask everyone who registers on Unstop because of you to enter your referral code. Keep the passcode to yourself.</p>
+      <div class="row"><button class="btn" data-copy="${`Kaizen ambassador login\nReferral code: ${d.code}\nPasscode: ${d.pass}\nSign in: ${location.origin}`}">Copy my login</button><button class="btn sun" data-do="enter">Open my dashboard</button></div></div></section>`); scrollTo(0, 0);
+  },
   async login(v) { const d = await call('login', v); store.set(d.token); pub = null; await openSide(d.kind === 'a' ? 'mine' : 'overview'); },
   async submit(v, f) { const file = f.elements.file && f.elements.file.files[0]; delete v.file; if (file) v.image = await shrink(file); const from = $('button', f).getBoundingClientRect(); await closeThen('submit', v, 'Sent. The team reviews proof within 48 hours.'); fly(from, 'nav [data-go=mine]', 'Proof'); },
   claim: v => act('claim', v, 'Claim sent'),

@@ -9,13 +9,33 @@ test('access: roles, forged tokens, removal, passcode reset', async () => {
   await no(async () => p.call('team', {}, lead.replace(/^t\|[^|]+/, 't|other%40x.in')), /sign in/); await no(async () => p.call('team', {}), /sign in/);
   await no(async () => p.call('constructor'), /Unknown/); await no(async () => p.call('setup'), /Unknown/);
   assert.ok(!JSON.stringify(await p.call('home')).match(/KZ27-|a1@x|98765/), 'public page leaks nothing private');
-  const old = p.passFor('a1@x.in'); await p.call('forgot', { login: 'a1@x.in' }); await p.call('forgot', { login: 'nobody@x.in' });
+  const old = riya.pass; await p.call('forgot', { login: 'a1@x.in' }); await p.call('forgot', { login: 'nobody@x.in' });
   await p.signIn(riya.code, old); const fresh = p.passFor('a1@x.in'); assert.notEqual(old, fresh);
   await p.signIn(riya.code, fresh); await no(async () => p.signIn(riya.code, old), /don't match/); await no(async () => p.call('me', {}, riya.token), /sign in/);
   const again = await p.signIn(riya.code, fresh); await p.call('status', { id: riya.id, status: 'Removed' }, lead);
   await no(async () => p.call('me', {}, again), /sign in/); assert.equal((await p.call('home')).board.length, 1);
+  p.state.now = null; // old limits are cleared by the real clock, so count tries on it too
   await p.clearLimits(); for (let i = 0; i < 8; i++) await no(async () => p.call('login', { login: 'KZ-DEV02', pass: 'x' }), /match/);
   await no(async () => p.call('login', { login: 'kzdev02', pass: 'x' }), /Too many/);
+});
+
+const form = { name: 'Asha Nair', college: 'DTU', year: '1', phone: '9000000001', email: 'asha@x.in', instagram: '@asha', followers: 5, why: 'x' };
+test('applying gives a working login at once, with no approval and no mail', async () => {
+  const { p, lead, riya } = await world(); const before = p.mails.length; p.state.mailFails = true;
+  const r = await p.call('apply', form); assert.equal(r.code, 'KZ-ASHA03'); assert.equal(r.mail, undefined); assert.equal(p.mails.length, before);
+  assert.equal((await p.call('me', {}, await p.signIn(r.code, r.pass))).me.status, 'Active'); await p.signIn('asha@x.in', r.pass);
+  await no(async () => p.call('apply', { ...form, phone: '9000000002' }), /already joined/); await no(async () => p.call('apply', { ...form, email: 'b@x.in' }), /already joined/);
+  await p.signIn(riya.code, riya.pass); // a repeat never touches or reveals an existing login
+  assert.deepEqual(await p.call('apply', { ...form, email: 'bot@x.in', phone: '9000000003', website: 'x' }), {});
+  await p.call('saveSettings', { values: { APPLY_OPEN: 'no' } }, lead); await no(async () => p.call('apply', { ...form, email: 'c@x.in', phone: '9000000004' }), /closed/);
+});
+
+test('people who applied before logins were instant can still be let in or turned down', async () => {
+  const { p, lead } = await world();
+  await p.pg.query("insert into portal.ambassadors (id, name, email, phone, status) values ('APP-1', 'Old One', 'o1@x.in', '9100000001', 'Applied'), ('APP-2', 'Old Two', 'o2@x.in', '9100000002', 'Applied')");
+  const r = await p.call('decide', { id: 'APP-1', accept: true }, lead); await p.signIn(r.code, p.passFor('o1@x.in'));
+  await p.call('decide', { id: 'APP-2', accept: false }, lead);
+  assert.equal((await p.call('team', {}, lead)).ambs.find(a => a.id === 'APP-2').status, 'Rejected');
 });
 
 test('failed mail hands the passcode to the lead; a failed request saves nothing', async () => {

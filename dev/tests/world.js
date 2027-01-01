@@ -8,10 +8,8 @@ export async function world() {
   const p = await makePortal(); p.at('2026-12-28 10:00:00'); // a Monday
   const lead = await p.start();
   const join = async (name, i) => {
-    await p.call('apply', { name, college: 'College ' + i, year: '2', phone: '+91 98765 0000' + i, email: `a${i}@x.in`, instagram: '@amb' + i, followers: 100, why: 'x' });
-    const app = (await p.call('team', {}, lead)).ambs.find(a => a.status === 'Applied');
-    const r = await p.call('decide', { id: app.id, accept: true }, lead);
-    return { ...r, token: await p.signIn(r.code, p.passFor(`a${i}@x.in`)) };
+    const r = await p.call('apply', { name, college: 'College ' + i, year: '2', phone: '+91 98765 0000' + i, email: `a${i}@x.in`, instagram: '@amb' + i, followers: 100, why: 'x' });
+    return { ...r, token: await p.signIn(r.code, r.pass) };
   };
   const riya = await join('Riya Sen', 1), dev = await join('Dev Rao', 2);
   await p.call('saveMember', { email: 'rev@x.in', name: 'Rev', role: 'Reviewer' }, lead);

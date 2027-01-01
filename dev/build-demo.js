@@ -72,8 +72,7 @@ swap("document.addEventListener('click', async e => {", `document.addEventListen
     return openSide(kind() === 'a' ? 'mine' : 'overview');
   }`);
 swap("function draw() {\n", "function draw() {\n  document.querySelectorAll('[data-as]').forEach(b => b.setAttribute('aria-pressed', kind() === (b.dataset.as.includes('@') ? 't' : 'a')));\n");
-swap("Your phone and email are only used to run this program. If you're selected, your name and college appear on the leaderboard.", "This is a demo form. Nobody receives it, so please don't enter real details.");
-swap("<h1>Application sent</h1><p>If you're selected, we'll send your code and passcode on WhatsApp or at ${v.email}.</p>", "<h1>That's the form</h1><p>In the real portal the team would now see this application. Open the Admin side to see it, until you reload.</p>");
+swap("Your phone and email are only used to run this program. Your name and college appear on the leaderboard.", "This is a demo form. Nobody receives it, so please don't enter real details.");
 fs.mkdirSync(new URL('../demo-site/', import.meta.url), { recursive: true });
 fs.cpSync(new URL('../web/a/', import.meta.url), new URL('../demo-site/a/', import.meta.url), { recursive: true });
 fs.writeFileSync(new URL('../demo-site/index.html', import.meta.url), html);
